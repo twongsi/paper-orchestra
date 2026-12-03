@@ -1,0 +1,134 @@
+{
+  "fixture_kind": "reconstructed_minimal_values_from_verified_R26; corrected variants are synthetic controls",
+  "case_source": "provenance.json",
+  "hc_pairs": [
+    {
+      "case": "R26-R17-LS500",
+      "sample": "Longan seed — 500",
+      "response": "0.65",
+      "table": "0.617",
+      "corrected_response": "0.62",
+      "basis": "combustion",
+      "unit": "molar ratio"
+    },
+    {
+      "case": "R26-R17-CC700",
+      "sample": "Corn cob — 700",
+      "response": "0.28",
+      "table": "0.254",
+      "corrected_response": "0.25",
+      "basis": "combustion",
+      "unit": "molar ratio"
+    }
+  ],
+  "ash_pairs": [
+    {
+      "sample": "Rice husk — 300",
+      "main_table": "Table 2",
+      "main_location": "T02/R03/C03",
+      "main": "33.81",
+      "si_location": "T11/R02/C08",
+      "si": "33.80",
+      "difference_percentage_points": "0.01"
+    },
+    {
+      "sample": "Corn cob — 700",
+      "main_table": "Table 2",
+      "main_location": "T02/R09/C03",
+      "main": "5.51",
+      "si_location": "T11/R07/C08",
+      "si": "5.50",
+      "difference_percentage_points": "0.01"
+    },
+    {
+      "sample": "Longan peel — 300",
+      "main_table": "Table 2",
+      "main_location": "T02/R11/C03",
+      "main": "11.87",
+      "si_location": "T11/R08/C08",
+      "si": "11.88",
+      "difference_percentage_points": "-0.01"
+    },
+    {
+      "sample": "Longan peel — 500",
+      "main_table": "Table 2",
+      "main_location": "T02/R12/C03",
+      "main": "17.41",
+      "si_location": "T11/R09/C08",
+      "si": "17.42",
+      "difference_percentage_points": "-0.01"
+    },
+    {
+      "sample": "Longan peel — 700",
+      "main_table": "Table 2",
+      "main_location": "T02/R13/C03",
+      "main": "19.40",
+      "si_location": "T11/R10/C08",
+      "si": "19.41",
+      "difference_percentage_points": "-0.01"
+    },
+    {
+      "sample": "Longan seed — 300",
+      "main_table": "Table 2",
+      "main_location": "T02/R15/C03",
+      "main": "2.13",
+      "si_location": "T11/R11/C08",
+      "si": "2.14",
+      "difference_percentage_points": "-0.01"
+    },
+    {
+      "sample": "Coffee husk — 500",
+      "main_table": "Table 2",
+      "main_location": "T02/R20/C03",
+      "main": "3.35",
+      "si_location": "T11/R15/C08",
+      "si": "3.34",
+      "difference_percentage_points": "0.01"
+    }
+  ],
+  "raw_rice_husk": {
+    "VM": "61.98",
+    "Ash": "19.42",
+    "FC": "18.57",
+    "sum": "99.97",
+    "target": "100.00",
+    "rounding_bound": "0.015",
+    "corrected_FC": "18.60",
+    "basis": "dry",
+    "unit": "wt%"
+  },
+  "replication": {
+    "feedstocks": "5",
+    "temperatures": "5",
+    "holding_times": "2",
+    "conditions": "50",
+    "replicates_per_condition": "3",
+    "displayed_n_per_condition": "150",
+    "total_runs": "150"
+  },
+  "response_excerpt": "longan seed at 500 °C passes on both bases (H/Corg 0.54 elemental, 0.65 combustion) and corn cob at 700 °C is in the H/Corg < 0.4 class on both (0.23 and 0.28).",
+  "singh_mapping": {
+    "manuscript": "H/C 0.48 for rice husk at 450 °C [31]",
+    "si_temperatures_C": [
+      "300",
+      "450",
+      "600"
+    ],
+    "si_hc": [
+      "0.48",
+      "0.23",
+      "0.16"
+    ],
+    "primary_source_numerical_mapping_verified": false
+  },
+  "visual_labels": {
+    "figure5": "Threshold-qualified organic-carbon yield",
+    "figure8_legacy": [
+      "LSH",
+      "LSD",
+      "CP"
+    ],
+    "approved_replacement_key": null
+  },
+  "synthetic_control_notice": "Corrected miniature variants exercise software assertions; they are not revised or approved R26 manuscripts."
+}

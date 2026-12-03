@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "run_kind": "real_original_R26_preparation_not_model_review",
+  "bundle_id": "R26-authentic-full-local-preparation",
+  "codex_reviewed": false,
+  "source_count": 5,
+  "rendered_page_count": 64,
+  "active_figure_count": 18,
+  "asset_count": 82,
+  "documents": [
+    {
+      "id": "MS",
+      "role": "manuscript",
+      "source_name": "01_Manuscript_marked_R26.docx",
+      "source_sha256": "67ddbae82fe5c504a68b855b6586fb26defc0810c96ec24c02d410a752cf48d1",
+      "version": "R26",
+      "view": "accepted",
+      "render": {
+        "status": "rendered",
+        "page_count": 19,
+        "pages_rendered": 19,
+        "pagination_certified": false,
+        "origin": "reconstructed_office_pdf",
+        "text_alignment": {
+          "method": "normalized-token-count-coverage",
+          "source_tokens": 10439,
+          "missing_tokens": 34,
+          "missing_fraction": 0.003257,
+          "exact_equivalence_certified": false
+        }
+      },
+      "accepted_view_complete": false,
+      "tracked_changes": {
+        "del": 383,
+        "ins": 343
+      },
+      "extracted_blocks": 600,
+      "figure_count": 8
+    },
+    {
+      "id": "SI",
+      "role": "si",
+      "source_name": "03_Supplementary_Information_marked_R26.docx",
+      "source_sha256": "9febc4105a54ba714fa512513b5fbdee309d84c6668c907eda7b8453c9f78052",
+      "version": "R26",
+      "view": "accepted",
+      "render": {
+        "status": "rendered",
+        "page_count": 19,
+        "pages_rendered": 19,
+        "pagination_certified": false,
+        "origin": "reconstructed_office_pdf",
+        "text_alignment": {
+          "method": "normalized-token-count-coverage",
+          "source_tokens": 8388,
+          "missing_tokens": 66,
+          "missing_fraction": 0.007868,
+          "exact_equivalence_certified": false
+        }
+      },
+      "accepted_view_complete": false,
+      "tracked_changes": {
+        "del": 449,
+        "ins": 745
+      },
+      "extracted_blocks": 1442,
+      "figure_count": 10
+    },
+    {
+      "id": "RT",
+      "role": "response",
+      "source_name": "00_Response_to_Reviewers_R26.docx",
+      "source_sha256": "b82a1c8b307b3fa351e64d35f161af94f71edfd1cac4be3b5a270f6087fae9fe",
+      "version": "R26",
+      "view": "accepted",
+      "render": {
+        "status": "rendered",
+        "page_count": 20,
+        "pages_rendered": 20,
+        "pagination_certified": false,
+        "origin": "reconstructed_office_pdf",
+        "text_alignment": {
+          "method": "normalized-token-count-coverage",
+          "source_tokens": 10671,
+          "missing_tokens": 23,
+          "missing_fraction": 0.002155,
+          "exact_equivalence_certified": false
+        }
+      },
+      "accepted_view_complete": true,
+      "tracked_changes": {},
+      "extracted_blocks": 210,
+      "figure_count": 0
+    },
+    {
+      "id": "TABLES_CLEAN",
+      "role": "tables",
+      "source_name": "10_Tables_1-3_clean_R26.docx",
+      "source_sha256": "cfb59a5e78c3da35d725ff88f6e8c888b87fe1886a01db242b3db66bbf67c31d",
+      "version": "R26",
+      "view": "accepted",
+      "render": {
+        "status": "rendered",
+        "page_count": 3,
+        "pages_rendered": 3,
+        "pagination_certified": false,
+        "origin": "reconstructed_office_pdf",
+        "text_alignment": {
+          "method": "normalized-token-count-coverage",
+          "source_tokens": 912,
+          "missing_tokens": 0,
+          "missing_fraction": 0.0,
+          "exact_equivalence_certified": false
+        }
+      },
+      "accepted_view_complete": true,
+      "tracked_changes": {},
+      "extracted_blocks": 436,
+      "figure_count": 0
+    },
+    {
+      "id": "TABLES_MARKED",
+      "role": "tables",
+      "source_name": "10_Tables_1-3_marked_R26.docx",
+      "source_sha256": "d00ab2f8cb4821233d86ce4b8dcb2c1a2455bbb5bf1c3c5c6439e755bb686225",
+      "version": "R26",
+      "view": "accepted",
+      "render": {
+        "status": "rendered",
+        "page_count": 3,
+        "pages_rendered": 3,
+        "pagination_certified": false,
+        "origin": "reconstructed_office_pdf",
+        "text_alignment": {
+          "method": "normalized-token-count-coverage",
+          "source_tokens": 912,
+          "missing_tokens": 0,
+          "missing_fraction": 0.0,
+          "exact_equivalence_certified": false
+        }
+      },
+      "accepted_view_complete": true,
+      "tracked_changes": {
+        "del": 140,
+        "ins": 140
+      },
+      "extracted_blocks": 436,
+      "figure_count": 0
+    }
+  ],
+  "gaps": [
+    {
+      "id": "MS:unsupported-revisions",
+      "document_id": "MS",
+      "severity": "high",
+      "reason": "Revision constructs require verification in Word: paragraph-mark-revision"
+    },
+    {
+      "id": "SI:unsupported-revisions",
+      "document_id": "SI",
+      "severity": "high",
+      "reason": "Revision constructs require verification in Word: cellIns, paragraph-mark-revision"
+    }
+  ],
+  "manual_spot_checks": [
+    "Current Figure 5 raster",
+    "Reconstructed manuscript page 9",
+    "Reconstructed clean Tables page 1"
+  ],
+  "manual_full_document_visual_audit": false,
+  "note": "Original documents and rendered images remain local and are not included in this repository.",
+  "preparer_sha256": "9d08aafcf0a4f4814803c6e91a5093fc4ac61b2e46043e65bf98e3e2012a5908"
+}

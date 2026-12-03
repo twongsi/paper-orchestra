@@ -1,0 +1,51 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux",
+  "packages": {
+    "lxml": "6.1.1",
+    "Pillow": "13.0.0",
+    "PyMuPDF": "1.26.6",
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2",
+    "reportlab": "4.4.9"
+  },
+  "codex_version": "codex-cli 0.172.0-alpha.2",
+  "codex_login_status": "Logged in using ChatGPT",
+  "real_cli_attempt": {
+    "completed_model_inference": false,
+    "wrapper_exit_code": 3,
+    "cli_exit_code": 1,
+    "failure": "failed to initialize in-process app-server client: Read-only file system (os error 30)",
+    "phase": "first visual batch, before model result",
+    "log_sha256": "d49a8574e03f1269da0ec10baa4b7353507f7d62c4223fe1f7b19c4833bc8f1e"
+  },
+  "forward_skill_attempt": {
+    "source_count": 6,
+    "figure_assets": 2,
+    "completed_model_inference": false,
+    "source_hashes_unchanged": true,
+    "runtime_failure_same_as_first_attempt": true,
+    "automatic_approval_rejection": {
+      "action": "polling a launched codex review session",
+      "reason": "Potential transmission of local manuscript, SI, table, response and figure contents to external ab.chatgpt.com without explicit sensitive-payload disclosure authorization.",
+      "retried_or_bypassed": false
+    }
+  },
+  "live_cli_validation_status": "BLOCKED_NOT_PASSED",
+  "publication": {
+    "status": "BLOCKED_BY_AUTOMATIC_APPROVAL_REVIEW",
+    "action": "git push -u origin HEAD:codex/cross-file-review-r26",
+    "repository": "https://github.com/twongsi/paper-orchestra",
+    "repository_visibility": "public",
+    "reason": "Publishing implementation, tests and R26-derived reports/fixtures was not explicitly authorized; potentially sensitive document-derived payload and destination trust require approval.",
+    "retried_or_bypassed": false,
+    "implementation_commit_local": "a2693b55381dd0439778a1794039aa5d062dd7e4",
+    "read_only_remote_verification": {
+      "new_branch_present": false,
+      "pr1_head_unchanged": "3f95e60d045e7678c5a96b4faf516802b1f43152",
+      "main_unchanged": "d9bae997e793a015ed38bb1605be9eb58c00284f",
+      "pr1_state": "open",
+      "pr1_merged": false
+    }
+  }
+}

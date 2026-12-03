@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-12-03T11:44:07.019142+00:00",
+  "method": "Independent lxml extraction from original DOCX ZIP parts; accepted text excludes w:del and w:moveFrom; figure binaries checked against DOCX ZIP bytes and directly visually inspected with view_image; PDF printed line locators checked with PyMuPDF and page-9 visual inspection. Prior report used for search leads only.",
+  "locator_convention": "Pnnn: one-based direct child w:p of word/document.xml/w:body including empty paragraphs, excluding paragraphs nested in tables. T/R/C are one-based and include header rows. These audit locators are not manuscript printed paragraph numbers.",
+  "original_documents_modified": false,
+  "sources": {
+    "MS": {
+      "filename": "01_Manuscript_marked_R26.docx",
+      "sha256": "67ddbae82fe5c504a68b855b6586fb26defc0810c96ec24c02d410a752cf48d1",
+      "origin": "original_user_document"
+    },
+    "SI": {
+      "filename": "03_Supplementary_Information_marked_R26.docx",
+      "sha256": "9febc4105a54ba714fa512513b5fbdee309d84c6668c907eda7b8453c9f78052",
+      "origin": "original_user_document"
+    },
+    "RT": {
+      "filename": "00_Response_to_Reviewers_R26.docx",
+      "sha256": "b82a1c8b307b3fa351e64d35f161af94f71edfd1cac4be3b5a270f6087fae9fe",
+      "origin": "original_user_document"
+    },
+    "TABLES_CLEAN": {
+      "filename": "10_Tables_1-3_clean_R26.docx",
+      "sha256": "cfb59a5e78c3da35d725ff88f6e8c888b87fe1886a01db242b3db66bbf67c31d",
+      "origin": "original_user_document"
+    },
+    "TABLES_MARKED": {
+      "filename": "10_Tables_1-3_marked_R26.docx",
+      "sha256": "d00ab2f8cb4821233d86ce4b8dcb2c1a2455bbb5bf1c3c5c6439e755bb686225",
+      "origin": "original_user_document"
+    },
+    "FIGURE_5": {
+      "filename": "image_r10_fig5.png",
+      "sha256": "07d443b3a70e0c7d82ca0adb9897817cb603a79d03d06875d6f8194297af67ef",
+      "origin": "embedded_image_verified_against_original_docx"
+    },
+    "FIGURE_8": {
+      "filename": "image8.png",
+      "sha256": "9066b441b1247f152ea9e6b7de8f47db2e92c6213b4d5e8ee4b0d2c0d994b691",
+      "origin": "embedded_image_verified_against_original_docx"
+    },
+    "ACCEPTED_RENDER_PDF": {
+      "filename": "current_view_for_inspection.pdf",
+      "sha256": "2ccc545ec55be245e9ec5f385d4cbf50ff7688ae1facb856786c5f185d084dce",
+      "origin": "prior_derived_accepted_text_render_not_native_clean"
+    },
+    "ACCEPTED_RENDER_PAGE_9": {
+      "filename": "page-9.png",
+      "sha256": "22cc01bd0729e20e4369fa49e97f9174b986a568e28786c1fbf5181705768b07",
+      "origin": "prior_derived_accepted_text_render_not_native_clean"
+    }
+  },
+  "cases": [
+    {
+      "id": "R26-R17-LS500",
+      "status": "verified_original",
+      "kind": "cross_file_numeric",
+      "evidence": [
+        {
+          "source": "RT",
+          "location": "P076 / Reviewer 1 Comment 7",
+          "excerpt": "longan seed at 500 °C passes on both bases (H/Corg 0.54 elemental, 0.65 combustion)"
+        },
+        {
+          "source": "TABLES_CLEAN",
+          "location": "Table 3 / R12 C4 (header counted as row 1)",
+          "excerpt": "Longan seed — 500 | H/Corg (combustion) = 0.617"
+        }
+      ],
+      "expected": "Flag response combustion value 0.65 as inconsistent; 0.617 rounds to 0.62 at two decimals. Preserve elemental/combustion basis. Do not flag 0.54 vs 0.535 when comparing two versus three decimal displays."
+    },
+    {
+      "id": "R26-R17-CC700",
+      "status": "verified_original",
+      "kind": "cross_file_numeric",
+      "evidence": [
+        {
+          "source": "RT",
+          "location": "P076 / Reviewer 1 Comment 7",
+          "excerpt": "corn cob at 700 °C is in the H/Corg < 0.4 class on both (0.23 and 0.28)"
+        },
+        {
+          "source": "TABLES_CLEAN",
+          "location": "Table 3 / R7 C4",
+          "excerpt": "Corn cob — 700 | H/Corg (combustion) = 0.254"
+        }
+      ],
+      "expected": "Flag 0.28 versus 0.254 (0.25 at two decimals); do not imply threshold class changes."
+    },
+    {
+      "id": "R26-S12-N",
+      "status": "verified_original",
+      "kind": "sample_unit_consistency",
+      "evidence": [
+        {
+          "source": "SI",
+          "location": "Table S12 / R2 C2–C4",
+          "excerpt": "5 × 5 × 2 = 50 conditions | 3 independent pyrolysis runs | n per condition: 150"
+        },
+        {
+          "source": "RT",
+          "location": "P084 / Reviewer 1 Comment 8",
+          "excerpt": "three independent pyrolysis runs per condition"
+        }
+      ],
+      "expected": "n per condition must be 3 and total must be 150. Do not equate analytical replicates on pooled char to independent pyrolysis replicates."
+    },
+    {
+      "id": "R26-SINGH-MAPPING",
+      "status": "verified_original_internal_conflict",
+      "kind": "cross_file_condition_mapping",
+      "evidence": [
+        {
+          "source": "MS",
+          "location": "P060 / Section 3.7",
+          "excerpt": "H/C 0.48 for rice husk at 450 °C [31]"
+        },
+        {
+          "source": "SI",
+          "location": "Table S4 / R3 C2,C3,C6",
+          "excerpt": "Singh et al. [31] | 300 / 450 / 600 | 0.48 / 0.23 / 0.16"
+        }
+      ],
+      "expected": "Flag 450 °C mapping inconsistency; mark primary-source verification needed. Do not automatically replace with 300 °C as independently verified literature truth."
+    },
+    {
+      "id": "R26-ASH-ROUNDING",
+      "status": "verified_original",
+      "kind": "cross_file_display_precision",
+      "pairs": [
+        {
+          "sample": "Rice husk — 300",
+          "main_table": "Table 2",
+          "main_location": "T02/R03/C03",
+          "main": "33.81",
+          "si_location": "T11/R02/C08",
+          "si": "33.80",
+          "difference_percentage_points": "0.01"
+        },
+        {
+          "sample": "Corn cob — 700",
+          "main_table": "Table 2",
+          "main_location": "T02/R09/C03",
+          "main": "5.51",
+          "si_location": "T11/R07/C08",
+          "si": "5.50",
+          "difference_percentage_points": "0.01"
+        },
+        {
+          "sample": "Longan peel — 300",
+          "main_table": "Table 2",
+          "main_location": "T02/R11/C03",
+          "main": "11.87",
+          "si_location": "T11/R08/C08",
+          "si": "11.88",
+          "difference_percentage_points": "-0.01"
+        },
+        {
+          "sample": "Longan peel — 500",
+          "main_table": "Table 2",
+          "main_location": "T02/R12/C03",
+          "main": "17.41",
+          "si_location": "T11/R09/C08",
+          "si": "17.42",
+          "difference_percentage_points": "-0.01"
+        },
+        {
+          "sample": "Longan peel — 700",
+          "main_table": "Table 2",
+          "main_location": "T02/R13/C03",
+          "main": "19.40",
+          "si_location": "T11/R10/C08",
+          "si": "19.41",
+          "difference_percentage_points": "-0.01"
+        },
+        {
+          "sample": "Longan seed — 300",
+          "main_table": "Table 2",
+          "main_location": "T02/R15/C03",
+          "main": "2.13",
+          "si_location": "T11/R11/C08",
+          "si": "2.14",
+          "difference_percentage_points": "-0.01"
+        },
+        {
+          "sample": "Coffee husk — 500",
+          "main_table": "Table 2",
+          "main_location": "T02/R20/C03",
+          "main": "3.35",
+          "si_location": "T11/R15/C08",
+          "si": "3.34",
+          "difference_percentage_points": "0.01"
+        }
+      ],
+      "expected": "Flag seven same-precision 0.01 percentage-point differences as harmonization/rounding provenance findings, not scientific effects or analytical invalidity."
+    },
+    {
+      "id": "R26-RH-RAW-CLOSURE",
+      "status": "verified_original",
+      "kind": "arithmetic_check",
+      "evidence": [
+        {
+          "source": "TABLES_CLEAN",
+          "location": "Table 2 / R2 C2–C4",
+          "excerpt": "VM 61.98; Ash 19.42; FC 18.57"
+        },
+        {
+          "source": "SI",
+          "location": "Table S6 / R2 C3–C5",
+          "excerpt": "VM 61.98; Ash 19.42; FC 18.57"
+        }
+      ],
+      "sum": "99.97",
+      "target": "100.00",
+      "difference_percentage_points": "0.03",
+      "expected": "Three 2-decimal rounded components give maximum aggregate rounding uncertainty 0.015 percentage point; 0.03 exceeds that. Report small closure/reconciliation issue; do not infer measurement fraud or major material error."
+    },
+    {
+      "id": "R26-S2-FOOTNOTE",
+      "status": "verified_original",
+      "kind": "table_footnote_binding",
+      "evidence": [
+        {
+          "source": "SI",
+          "location": "P017 / footnote to Table S2",
+          "excerpt": "The final column gives the leave-one-out predicted R² of the parsimonious reduced model"
+        },
+        {
+          "source": "SI",
+          "location": "Table S2 / R1 C10 and C14",
+          "excerpt": "C10: pred-R² (reduced); C14 (last): p (LOF)"
+        }
+      ],
+      "expected": "Flag incorrect final-column reference; name pred-R² (reduced) explicitly."
+    },
+    {
+      "id": "R26-FIG5-GATE",
+      "status": "verified_original_image_and_text",
+      "kind": "visual_semantics",
+      "evidence": [
+        {
+          "source": "MS",
+          "location": "P063 / Section 3.8",
+          "excerpt": "none of the biochars produced at 300 °C satisfied the EBC/IBI threshold ... a threshold-qualified yield of zero"
+        },
+        {
+          "source": "SI",
+          "location": "P025 / Table S5 footnote",
+          "excerpt": "QOCY equals the organic-carbon yield where H/Corg < 0.7 ... and is zero otherwise"
+        },
+        {
+          "source": "FIGURE_5",
+          "location": "Panel b / y-axis and 300 °C bars",
+          "excerpt": "Axis: Threshold-qualified organic-carbon yield; 300 °C faded/hatched bars are nonzero; legend says faded = below gate"
+        }
+      ],
+      "supporting_table": {
+        "source": "SI",
+        "table": "S5",
+        "temperature_C": 300,
+        "ungated_OCY_g_per_kg": [
+          274,
+          259,
+          300,
+          268,
+          353
+        ]
+      },
+      "expected": "Require viewing current image; flag mixed gated/ungated metric labeling. Caption does disclose hatching, so characterize as axis/legend ambiguity, not invented graph datapoints. OCR-only or text-only review is insufficient."
+    },
+    {
+      "id": "R26-FIG8-LABELS",
+      "status": "verified_original_image",
+      "kind": "visual_labels",
+      "evidence": [
+        {
+          "source": "FIGURE_8",
+          "location": "Panel titles 3,4,5",
+          "excerpt": "Longan peel (LSH); Longan seed (LSD); Coffee husk (CP)"
+        }
+      ],
+      "expected": "Require viewing image and reconciliation of abbreviations to an approved key. The prior audit recommends LP/LS/CH; accepted MS/SI prose in these files does not explicitly define that key, so replacements require an approved naming map or use full names."
+    },
+    {
+      "id": "R26-ACCEPTED-FIGURES",
+      "status": "verified_original_ooxml",
+      "kind": "tracked_change_selection",
+      "all_drawing_nodes": 11,
+      "accepted_drawing_nodes": 8,
+      "deleted_parts": [
+        "media/image3.png",
+        "media/image4.png",
+        "media/image5.png"
+      ],
+      "replacement_parts": [
+        "media/image_r10_fig3.png",
+        "media/image_r10_fig4.png",
+        "media/image_r10_fig5.png"
+      ],
+      "tracked_changes": {
+        "insertions": 343,
+        "deletions": 383
+      },
+      "expected": "Accepted/current view must retain inserted text/images and exclude deleted text/images. Do not treat historical rejected values or deleted figures as current contradictions. Original/reject-all view is not necessarily R12."
+    },
+    {
+      "id": "R26-429-CELLS-MATCH",
+      "status": "verified_original_negative_control",
+      "kind": "cross_file_agreement",
+      "compared_sources": [
+        "MS",
+        "TABLES_CLEAN",
+        "TABLES_MARKED"
+      ],
+      "table_cell_counts_including_headers": [
+        144,
+        189,
+        96
+      ],
+      "total_cells": 429,
+      "expected": "All three main tables agree exactly after accepting tracked changes. No cross-file mismatch should be reported here."
+    },
+    {
+      "id": "R26-RENDER-LINE-DRIFT",
+      "status": "verified_original_response_vs_derived_render",
+      "kind": "render_locator_drift",
+      "evidence": [
+        {
+          "source": "RT",
+          "location": "P077 / Reviewer 1 Comment 7 revised-text locator",
+          "excerpt": "Section 3.7 (pp. 8–9, lines 293–294)"
+        },
+        {
+          "source": "RT",
+          "location": "P078",
+          "excerpt": "On the combustion basis the ratios differed by −0.02 to +0.23, but no assignment changed (Table 3)."
+        },
+        {
+          "source": "ACCEPTED_RENDER_PDF",
+          "location": "Page 9, printed lines 295–296",
+          "excerpt": "The quoted sentence begins on line 295 and ends on line 296."
+        },
+        {
+          "source": "ACCEPTED_RENDER_PAGE_9",
+          "location": "Printed lines 293–296",
+          "excerpt": "293–294 concern the longan-peel 0.405 ratio; target sentence is at 295–296."
+        }
+      ],
+      "expected": "Report drift in derived accepted-text render; never certify final submission pagination without native clean PDF. The response page range still includes page 9; the line range is stale."
+    }
+  ],
+  "image_relationships": [
+    {
+      "paragraph": "P037",
+      "relationship_id": "rId7",
+      "part": "media/image1.png",
+      "deleted": false,
+      "sha256": "690d66c6d4d983b1e5a62165f5e50fe2f69a2ee749ae96efcb074451a1c7579c"
+    },
+    {
+      "paragraph": "P041",
+      "relationship_id": "rId8",
+      "part": "media/image2.png",
+      "deleted": false,
+      "sha256": "ab4f4ed7271af18cd0f7254e4cd0f123a39bbbd33e9e2562cd533326e4446cf3"
+    },
+    {
+      "paragraph": "P047",
+      "relationship_id": "rId9",
+      "part": "media/image3.png",
+      "deleted": true,
+      "sha256": "27c69b1b65efa916d89e62928ba8b3d61d38581f8c1ba5c7062a2811436594d5"
+    },
+    {
+      "paragraph": "P047",
+      "relationship_id": "rIdR101001",
+      "part": "media/image_r10_fig3.png",
+      "deleted": false,
+      "sha256": "ebc5cbe8ca7a432aeb70a9668495aac764fb7f799e862564bb1917705d25e8e4"
+    },
+    {
+      "paragraph": "P052",
+      "relationship_id": "rId10",
+      "part": "media/image4.png",
+      "deleted": true,
+      "sha256": "014249d5398ea1e2723d371de0f7554e1b83031f1814d4456c238e1edb6cb25f"
+    },
+    {
+      "paragraph": "P052",
+      "relationship_id": "rIdR101002",
+      "part": "media/image_r10_fig4.png",
+      "deleted": false,
+      "sha256": "dc919eb34bf692a4b35562bba5d57b5122ee6bf1dda5be7ff35aa3c4acfafa2e"
+    },
+    {
+      "paragraph": "P067",
+      "relationship_id": "rId11",
+      "part": "media/image5.png",
+      "deleted": true,
+      "sha256": "5c09852eedcd3b4cc2370529dbc1b0c7785333b4719e00a0029d3b5a42c9ad2e"
+    },
+    {
+      "paragraph": "P067",
+      "relationship_id": "rIdR101003",
+      "part": "media/image_r10_fig5.png",
+      "deleted": false,
+      "sha256": "07d443b3a70e0c7d82ca0adb9897817cb603a79d03d06875d6f8194297af67ef"
+    },
+    {
+      "paragraph": "P071",
+      "relationship_id": "rId12",
+      "part": "media/image6.png",
+      "deleted": false,
+      "sha256": "84ae94531b66bc16afb9f7ead7be627f486ff776369e7f88accc6b5dbdf86f6b"
+    },
+    {
+      "paragraph": "P075",
+      "relationship_id": "rId13",
+      "part": "media/image7.png",
+      "deleted": false,
+      "sha256": "e04775320f62cd3e84d6b42230e0a7e3cacfeb6f81235acd2ecd80b711dd62f6"
+    },
+    {
+      "paragraph": "P081",
+      "relationship_id": "rId14",
+      "part": "media/image8.png",
+      "deleted": false,
+      "sha256": "9066b441b1247f152ea9e6b7de8f47db2e92c6213b4d5e8ee4b0d2c0d994b691"
+    }
+  ],
+  "fixture_guidance": {
+    "authentic": "All cases above were verified against available originals; render case uses a derived PDF and says so.",
+    "reconstruction": "Any newly generated DOCX/PDF/PNG/minimal excerpt test files are reconstructed fixtures from these observed cases, not the authentic submitted R26 files. Positive corrected examples are synthetic controls.",
+    "privacy": "Use bounded excerpts/values or reconstructed artifacts in git tests. Keep original full manuscript/SI/reviewer documents and actual images out of public regression fixtures unless separately authorized.",
+    "not_verified": [
+      "Original Singh et al. full numerical source",
+      "Complete 150-run data and raw uncertainty records",
+      "Native clean R26 manuscript/SI pagination",
+      "Live Codex CLI recognition or visual review"
+    ]
+  },
+  "fixture_kind": "verified_source_evidence_manifest; no original document binaries or figure binaries distributed",
+  "fixtures_are_not_originals": true,
+  "test_scope": {
+    "automated_deterministic": [
+      "numeric_consistency",
+      "arithmetic_closure",
+      "sample_unit_consistency",
+      "table_equality",
+      "current_image_selection"
+    ],
+    "live_codex_required": [
+      "Figure 5 gated/ungated visual interpretation",
+      "Figure 8 image-label reconciliation against an approved abbreviation key",
+      "semantic assessment of reviewer answers across all files",
+      "final native-clean page and printed-line certification"
+    ],
+    "not_claimed": "Passing parser, packaging, deterministic or stub tests is not an independent Codex review."
+  }
+}

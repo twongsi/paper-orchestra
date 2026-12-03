@@ -1,0 +1,436 @@
+{
+  "executed_at_utc": "2026-12-03T12:01:25.176239+00:00",
+  "python": "3.12.16",
+  "platform": "Linux",
+  "command": "R26_SOURCE_ROOT=<local-R26-bundle> python3 -m unittest discover -s tests/codex_review -v",
+  "original_R26_enabled": true,
+  "fake_cli_tests_are_not_model_tests": true,
+  "implementation_sha256": {
+    ".claude/skills/codex-review/scripts/bundle_prepare.py": "9d08aafcf0a4f4814803c6e91a5093fc4ac61b2e46043e65bf98e3e2012a5908",
+    ".claude/skills/codex-review/scripts/codex_review.py": "fd7260c4b22131023c14fe1f592709cd09150663f9e0efb0464be96af98e3a38",
+    ".claude/skills/codex-review/scripts/review_checks.py": "aa3dcafbbab816acab3ed24026bc78b75cf3b6e2761db550d3853ee882a6156a",
+    ".claude/skills/codex-review/scripts/codex_review.sh": "2ff4a19817d968d973463c8983ab0cbc71bbe00bf903ff473e4be51d3b520d0b"
+  },
+  "duration_seconds": 13.179228,
+  "tests_run": 83,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_accepted_text_excludes_deleted_and_includes_inserted",
+      "status": "PASS",
+      "seconds": 0.089259
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_bundle_manifest_is_json_serializable",
+      "status": "PASS",
+      "seconds": 0.003042
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_csv_has_cell_locators_and_preserves_quoted_newlines",
+      "status": "PASS",
+      "seconds": 0.00066
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_deleted_drawing_excluded_even_if_its_media_is_in_zip",
+      "status": "PASS",
+      "seconds": 0.050752
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_deleted_table_row_is_removed_from_accepted_view",
+      "status": "PASS",
+      "seconds": 0.044786
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_duplicate_ids_rejected_before_writing",
+      "status": "PASS",
+      "seconds": 0.000411
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_equal_basenames_in_different_roles_do_not_overwrite",
+      "status": "PASS",
+      "seconds": 0.002346
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_missing_file_rejected_before_writing",
+      "status": "PASS",
+      "seconds": 0.000297
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_missing_office_renderer_is_reported_not_silently_passed",
+      "status": "PASS",
+      "seconds": 0.021801
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_move_from_and_move_to_have_accepted_semantics",
+      "status": "PASS",
+      "seconds": 0.042586
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_nonstring_document_id_rejected_cleanly",
+      "status": "PASS",
+      "seconds": 0.000332
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_offline_render_copy_disables_external_relationships",
+      "status": "PASS",
+      "seconds": 0.050262
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_page_limit_explicitly_reports_unrendered_pages",
+      "status": "PASS",
+      "seconds": 0.149485
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_real_docx_renders_accepted_view",
+      "status": "PASS",
+      "seconds": 0.635023
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_real_pdf_renders_every_page_and_keeps_page_text",
+      "status": "PASS",
+      "seconds": 0.047441
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_renderer_timeout_produces_explicit_gap",
+      "status": "PASS",
+      "seconds": 0.026039
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_stale_output_is_not_reused",
+      "status": "PASS",
+      "seconds": 0.000438
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_svg_external_content_is_not_executed",
+      "status": "PASS",
+      "seconds": 0.000477
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_unsupported_revision_is_an_explicit_gap",
+      "status": "PASS",
+      "seconds": 0.026982
+    },
+    {
+      "test": "test_bundle_prepare.BundlePreparationTests.test_xml_entities_are_rejected",
+      "status": "PASS",
+      "seconds": 0.000266
+    },
+    {
+      "test": "test_r26_regressions.R26DeterministicRegressions.test_all_corrected_synthetic_controls_pass",
+      "status": "PASS",
+      "seconds": 0.00092
+    },
+    {
+      "test": "test_r26_regressions.R26DeterministicRegressions.test_ambiguous_source_selector_is_unverified",
+      "status": "PASS",
+      "seconds": 0.000218
+    },
+    {
+      "test": "test_r26_regressions.R26DeterministicRegressions.test_closure_within_rounding_bound_is_not_a_failure",
+      "status": "PASS",
+      "seconds": 0.000216
+    },
+    {
+      "test": "test_r26_regressions.R26DeterministicRegressions.test_corrected_hc_rounded_values_are_accepted",
+      "status": "PASS",
+      "seconds": 0.000174
+    },
+    {
+      "test": "test_r26_regressions.R26DeterministicRegressions.test_different_analytical_bases_are_unverified_even_when_values_match",
+      "status": "PASS",
+      "seconds": 0.000121
+    },
+    {
+      "test": "test_r26_regressions.R26DeterministicRegressions.test_exactly_seven_same_precision_ash_discrepancies",
+      "status": "PASS",
+      "seconds": 0.000207
+    },
+    {
+      "test": "test_r26_regressions.R26DeterministicRegressions.test_fixture_provenance_never_implies_a_live_visual_review",
+      "status": "PASS",
+      "seconds": 8.6e-05
+    },
+    {
+      "test": "test_r26_regressions.R26DeterministicRegressions.test_harmonized_ash_values_are_a_negative_control",
+      "status": "PASS",
+      "seconds": 0.000239
+    },
+    {
+      "test": "test_r26_regressions.R26DeterministicRegressions.test_hc_discrepancies_are_detected_with_source_evidence",
+      "status": "PASS",
+      "seconds": 0.000214
+    },
+    {
+      "test": "test_r26_regressions.R26DeterministicRegressions.test_minimal_table_equality_and_mutation_control",
+      "status": "PASS",
+      "seconds": 0.000191
+    },
+    {
+      "test": "test_r26_regressions.R26DeterministicRegressions.test_multiple_unrelated_numbers_do_not_become_a_successful_comparison",
+      "status": "PASS",
+      "seconds": 8.2e-05
+    },
+    {
+      "test": "test_r26_regressions.R26DeterministicRegressions.test_no_unrequested_global_number_matching",
+      "status": "PASS",
+      "seconds": 5.2e-05
+    },
+    {
+      "test": "test_r26_regressions.R26DeterministicRegressions.test_per_condition_n_fails_but_total_runs_are_correct",
+      "status": "PASS",
+      "seconds": 8.9e-05
+    },
+    {
+      "test": "test_r26_regressions.R26DeterministicRegressions.test_raw_rice_husk_closure_exceeds_rounding_bound",
+      "status": "PASS",
+      "seconds": 0.000134
+    },
+    {
+      "test": "test_r26_regressions.R26OriginalFiles.test_actual_raw_rice_husk_closure",
+      "status": "PASS",
+      "seconds": 0.000213
+    },
+    {
+      "test": "test_r26_regressions.R26OriginalFiles.test_actual_response_hc_mismatches",
+      "status": "PASS",
+      "seconds": 0.000323
+    },
+    {
+      "test": "test_r26_regressions.R26OriginalFiles.test_actual_seven_ash_mismatches",
+      "status": "PASS",
+      "seconds": 0.000606
+    },
+    {
+      "test": "test_r26_regressions.R26OriginalFiles.test_actual_yield_replication_error_and_correct_total",
+      "status": "PASS",
+      "seconds": 0.000385
+    },
+    {
+      "test": "test_r26_regressions.R26OriginalFiles.test_all_429_main_table_cells_agree",
+      "status": "PASS",
+      "seconds": 0.001997
+    },
+    {
+      "test": "test_r26_regressions.R26OriginalFiles.test_eight_current_figures_and_correct_figure5_source",
+      "status": "PASS",
+      "seconds": 3.4e-05
+    },
+    {
+      "test": "test_r26_regressions.R26OriginalFiles.test_original_paragraph_mark_revisions_remain_an_explicit_gap",
+      "status": "PASS",
+      "seconds": 1.7e-05
+    },
+    {
+      "test": "test_r26_regressions.R26OriginalFiles.test_source_hashes_are_preserved",
+      "status": "PASS",
+      "seconds": 0.005073
+    },
+    {
+      "test": "test_r26_regressions.R26ReconstructedPreparation.test_accepted_text_and_images_exclude_deleted_versions",
+      "status": "PASS",
+      "seconds": 0.000264
+    },
+    {
+      "test": "test_r26_regressions.R26ReconstructedPreparation.test_all_five_document_roles_are_packaged",
+      "status": "PASS",
+      "seconds": 0.000105
+    },
+    {
+      "test": "test_r26_regressions.R26ReconstructedPreparation.test_no_render_is_explicitly_incomplete_and_source_bytes_unchanged",
+      "status": "PASS",
+      "seconds": 0.000381
+    },
+    {
+      "test": "test_r26_regressions.R26ReconstructedPreparation.test_reconstructed_extracted_numbers_reproduce_real_mismatch",
+      "status": "PASS",
+      "seconds": 0.000102
+    },
+    {
+      "test": "test_report_integrity.ReportIntegrityTests.test_blank_differing_cell_is_valid_only_when_source_cell_is_empty",
+      "status": "PASS",
+      "seconds": 0.000163
+    },
+    {
+      "test": "test_report_integrity.ReportIntegrityTests.test_keyboard_interrupt_terminates_and_reaps_detached_child",
+      "status": "PASS",
+      "seconds": 0.00105
+    },
+    {
+      "test": "test_report_integrity.ReportIntegrityTests.test_missing_cell_uses_existing_evidence_and_describes_absent_coordinate",
+      "status": "PASS",
+      "seconds": 0.000479
+    },
+    {
+      "test": "test_report_integrity.ReportIntegrityTests.test_table_difference_quotes_the_differing_nonheader_cells",
+      "status": "PASS",
+      "seconds": 0.000244
+    },
+    {
+      "test": "test_runner.RunnerTests.test_completed_review_cannot_be_silently_overwritten",
+      "status": "PASS",
+      "seconds": 0.197475
+    },
+    {
+      "test": "test_runner.RunnerTests.test_duplicate_asset_coverage_is_not_accepted",
+      "status": "PASS",
+      "seconds": 0.102496
+    },
+    {
+      "test": "test_runner.RunnerTests.test_duplicate_document_ids_rejected_before_codex",
+      "status": "PASS",
+      "seconds": 0.050496
+    },
+    {
+      "test": "test_runner.RunnerTests.test_each_image_is_attached_once_in_bounded_visual_batches",
+      "status": "PASS",
+      "seconds": 0.218574
+    },
+    {
+      "test": "test_runner.RunnerTests.test_empty_or_invalid_json_is_never_a_success",
+      "status": "PASS",
+      "seconds": 0.212285
+    },
+    {
+      "test": "test_runner.RunnerTests.test_final_pass_cannot_erase_high_visual_finding",
+      "status": "PASS",
+      "seconds": 0.136507
+    },
+    {
+      "test": "test_runner.RunnerTests.test_final_pass_cannot_erase_unreadable_visual_batch",
+      "status": "PASS",
+      "seconds": 0.135188
+    },
+    {
+      "test": "test_runner.RunnerTests.test_high_severity_finding_prevents_contradictory_pass",
+      "status": "PASS",
+      "seconds": 0.140783
+    },
+    {
+      "test": "test_runner.RunnerTests.test_identical_basenames_keep_document_identity_and_content",
+      "status": "PASS",
+      "seconds": 0.054239
+    },
+    {
+      "test": "test_runner.RunnerTests.test_invalid_round_three_is_rejected_before_codex",
+      "status": "PASS",
+      "seconds": 0.04458
+    },
+    {
+      "test": "test_runner.RunnerTests.test_legacy_wrapper_accepts_paths_containing_spaces",
+      "status": "PASS",
+      "seconds": 0.049055
+    },
+    {
+      "test": "test_runner.RunnerTests.test_missing_asset_coverage_is_not_accepted",
+      "status": "PASS",
+      "seconds": 0.105976
+    },
+    {
+      "test": "test_runner.RunnerTests.test_missing_document_coverage_is_not_accepted",
+      "status": "PASS",
+      "seconds": 0.194609
+    },
+    {
+      "test": "test_runner.RunnerTests.test_missing_input_rejected_before_codex",
+      "status": "PASS",
+      "seconds": 0.044229
+    },
+    {
+      "test": "test_runner.RunnerTests.test_model_cannot_downgrade_deterministic_mismatch_with_same_id",
+      "status": "PASS",
+      "seconds": 0.081147
+    },
+    {
+      "test": "test_runner.RunnerTests.test_model_pass_cannot_erase_deterministic_mismatch",
+      "status": "PASS",
+      "seconds": 0.08003
+    },
+    {
+      "test": "test_runner.RunnerTests.test_prepare_only_preserves_source_and_never_invokes_model",
+      "status": "PASS",
+      "seconds": 0.051622
+    },
+    {
+      "test": "test_runner.RunnerTests.test_round_two_accepts_changed_cited_source_with_valid_closure_evidence",
+      "status": "PASS",
+      "seconds": 0.295122
+    },
+    {
+      "test": "test_runner.RunnerTests.test_round_two_cannot_mark_unchanged_cited_source_fixed",
+      "status": "PASS",
+      "seconds": 0.264233
+    },
+    {
+      "test": "test_runner.RunnerTests.test_round_two_cannot_silently_omit_open_previous_finding",
+      "status": "PASS",
+      "seconds": 0.270266
+    },
+    {
+      "test": "test_runner.RunnerTests.test_round_two_of_same_bundle_can_be_reviewed",
+      "status": "PASS",
+      "seconds": 0.275809
+    },
+    {
+      "test": "test_runner.RunnerTests.test_round_two_rejects_changed_document_roles",
+      "status": "PASS",
+      "seconds": 0.199829
+    },
+    {
+      "test": "test_runner.RunnerTests.test_round_two_rejects_forged_closure_evidence_after_source_change",
+      "status": "PASS",
+      "seconds": 0.271013
+    },
+    {
+      "test": "test_runner.RunnerTests.test_round_two_rejects_unrelated_bundle",
+      "status": "PASS",
+      "seconds": 0.202502
+    },
+    {
+      "test": "test_runner.RunnerTests.test_round_two_requires_previous_successful_review",
+      "status": "PASS",
+      "seconds": 0.075998
+    },
+    {
+      "test": "test_runner.RunnerTests.test_round_two_unrelated_source_change_cannot_close_cited_source_finding",
+      "status": "PASS",
+      "seconds": 0.292032
+    },
+    {
+      "test": "test_runner.RunnerTests.test_skipped_docx_render_prevents_pass",
+      "status": "PASS",
+      "seconds": 0.114463
+    },
+    {
+      "test": "test_runner.RunnerTests.test_synthesis_cannot_downgrade_mandatory_finding_by_reusing_its_id",
+      "status": "PASS",
+      "seconds": 0.136941
+    },
+    {
+      "test": "test_runner.RunnerTests.test_timeout_is_bounded_and_has_no_success_report",
+      "status": "PASS",
+      "seconds": 1.070681
+    },
+    {
+      "test": "test_runner.RunnerTests.test_transport_error_does_not_leave_success_report",
+      "status": "PASS",
+      "seconds": 0.107259
+    },
+    {
+      "test": "test_runner.RunnerTests.test_unknown_asset_coverage_is_not_accepted",
+      "status": "PASS",
+      "seconds": 0.120652
+    },
+    {
+      "test": "test_runner.RunnerTests.test_unknown_document_coverage_is_not_accepted",
+      "status": "PASS",
+      "seconds": 0.196514
+    },
+    {
+      "test": "test_runner.RunnerTests.test_unreadable_image_prevents_pass",
+      "status": "PASS",
+      "seconds": 0.149326
+    }
+  ]
+}
