@@ -1,0 +1,281 @@
+{
+  "executed_at_utc": "2026-12-03T12:44:09.735777+00:00",
+  "software_tests": "codex-review-integration-tests-2026-12-03.json",
+  "synthetic_multiformat_integration": {
+    "fake_cli": true,
+    "scientific_model_judgment_tested": false,
+    "source_documents": 20,
+    "formats": [
+      ".bmp",
+      ".csv",
+      ".docx",
+      ".gif",
+      ".jpeg",
+      ".jpg",
+      ".json",
+      ".md",
+      ".pdf",
+      ".png",
+      ".pptx",
+      ".qmd",
+      ".tex",
+      ".tif",
+      ".tiff",
+      ".tsv",
+      ".txt",
+      ".webp",
+      ".yaml",
+      ".yml"
+    ],
+    "visual_assets": 17,
+    "invocations_per_round": 7,
+    "round1_exit_code": 0,
+    "round2_exit_code": 0,
+    "source_hashes_preserved": true,
+    "image_coverage_exactly_once_per_round": true,
+    "coverage_gaps": [],
+    "rendering": [
+      {
+        "id": "D01",
+        "name": "Manuscript.docx",
+        "render": {
+          "status": "rendered",
+          "page_count": 1,
+          "pages_rendered": 1,
+          "pagination_certified": false,
+          "origin": "reconstructed_office_pdf",
+          "text_alignment": {
+            "method": "normalized-token-count-coverage",
+            "source_tokens": 22,
+            "missing_tokens": 0,
+            "missing_fraction": 0.0,
+            "exact_equivalence_certified": false
+          }
+        }
+      },
+      {
+        "id": "D02",
+        "name": "Supplement.pptx",
+        "render": {
+          "status": "rendered",
+          "page_count": 1,
+          "pages_rendered": 1,
+          "pagination_certified": false,
+          "origin": "reconstructed_office_pdf",
+          "text_alignment": {
+            "method": "normalized-token-count-coverage",
+            "source_tokens": 11,
+            "missing_tokens": 0,
+            "missing_fraction": 0.0,
+            "exact_equivalence_certified": false
+          }
+        }
+      },
+      {
+        "id": "D03",
+        "name": "final_paper.pdf",
+        "render": {
+          "status": "rendered",
+          "page_count": 2,
+          "pages_rendered": 2,
+          "pagination_certified": false,
+          "origin": "source_pdf"
+        }
+      }
+    ],
+    "pptx_csv_equality": [
+      {
+        "id": "pptx-csv",
+        "status": "PASS",
+        "detail": "Compared table cell text and coordinates, including headers.",
+        "evidence": []
+      }
+    ],
+    "completed_repeat": {
+      "returncode": 2,
+      "status_preserved": true,
+      "final_preserved": true
+    },
+    "reproducible_test": "tests/codex_review/test_integration.py"
+  },
+  "authentic_R26_preparation": {
+    "run_kind": "authentic_R26_preparation_after_integration_fixes",
+    "codex_reviewed": false,
+    "source_count": 5,
+    "rendered_page_count": 64,
+    "active_figure_count": 18,
+    "asset_count": 82,
+    "documents": [
+      {
+        "id": "MS",
+        "role": "manuscript",
+        "source_name": "01_Manuscript_marked_R26.docx",
+        "source_sha256": "67ddbae82fe5c504a68b855b6586fb26defc0810c96ec24c02d410a752cf48d1",
+        "accepted_view_complete": false,
+        "render": {
+          "status": "rendered",
+          "page_count": 19,
+          "pages_rendered": 19,
+          "pagination_certified": false,
+          "origin": "reconstructed_office_pdf",
+          "text_alignment": {
+            "method": "normalized-token-count-coverage",
+            "source_tokens": 10439,
+            "missing_tokens": 34,
+            "missing_fraction": 0.003257,
+            "exact_equivalence_certified": false
+          }
+        },
+        "block_count": 600,
+        "active_figures": 8
+      },
+      {
+        "id": "SI",
+        "role": "si",
+        "source_name": "03_Supplementary_Information_marked_R26.docx",
+        "source_sha256": "9febc4105a54ba714fa512513b5fbdee309d84c6668c907eda7b8453c9f78052",
+        "accepted_view_complete": false,
+        "render": {
+          "status": "rendered",
+          "page_count": 19,
+          "pages_rendered": 19,
+          "pagination_certified": false,
+          "origin": "reconstructed_office_pdf",
+          "text_alignment": {
+            "method": "normalized-token-count-coverage",
+            "source_tokens": 8388,
+            "missing_tokens": 66,
+            "missing_fraction": 0.007868,
+            "exact_equivalence_certified": false
+          }
+        },
+        "block_count": 1442,
+        "active_figures": 10
+      },
+      {
+        "id": "RT",
+        "role": "response",
+        "source_name": "00_Response_to_Reviewers_R26.docx",
+        "source_sha256": "b82a1c8b307b3fa351e64d35f161af94f71edfd1cac4be3b5a270f6087fae9fe",
+        "accepted_view_complete": true,
+        "render": {
+          "status": "rendered",
+          "page_count": 20,
+          "pages_rendered": 20,
+          "pagination_certified": false,
+          "origin": "reconstructed_office_pdf",
+          "text_alignment": {
+            "method": "normalized-token-count-coverage",
+            "source_tokens": 10671,
+            "missing_tokens": 23,
+            "missing_fraction": 0.002155,
+            "exact_equivalence_certified": false
+          }
+        },
+        "block_count": 210,
+        "active_figures": 0
+      },
+      {
+        "id": "TABLES_CLEAN",
+        "role": "tables",
+        "source_name": "10_Tables_1-3_clean_R26.docx",
+        "source_sha256": "cfb59a5e78c3da35d725ff88f6e8c888b87fe1886a01db242b3db66bbf67c31d",
+        "accepted_view_complete": true,
+        "render": {
+          "status": "rendered",
+          "page_count": 3,
+          "pages_rendered": 3,
+          "pagination_certified": false,
+          "origin": "reconstructed_office_pdf",
+          "text_alignment": {
+            "method": "normalized-token-count-coverage",
+            "source_tokens": 912,
+            "missing_tokens": 0,
+            "missing_fraction": 0.0,
+            "exact_equivalence_certified": false
+          }
+        },
+        "block_count": 436,
+        "active_figures": 0
+      },
+      {
+        "id": "TABLES_MARKED",
+        "role": "tables",
+        "source_name": "10_Tables_1-3_marked_R26.docx",
+        "source_sha256": "d00ab2f8cb4821233d86ce4b8dcb2c1a2455bbb5bf1c3c5c6439e755bb686225",
+        "accepted_view_complete": true,
+        "render": {
+          "status": "rendered",
+          "page_count": 3,
+          "pages_rendered": 3,
+          "pagination_certified": false,
+          "origin": "reconstructed_office_pdf",
+          "text_alignment": {
+            "method": "normalized-token-count-coverage",
+            "source_tokens": 912,
+            "missing_tokens": 0,
+            "missing_fraction": 0.0,
+            "exact_equivalence_certified": false
+          }
+        },
+        "block_count": 436,
+        "active_figures": 0
+      }
+    ],
+    "gaps": [
+      {
+        "id": "MS:unsupported-revisions",
+        "document_id": "MS",
+        "severity": "high",
+        "reason": "Revision constructs require verification in Word: paragraph-mark-revision"
+      },
+      {
+        "id": "SI:unsupported-revisions",
+        "document_id": "SI",
+        "severity": "high",
+        "reason": "Revision constructs require verification in Word: cellIns, paragraph-mark-revision"
+      }
+    ],
+    "preparer_sha256": "f2bccfd58b2d545d73ca7c995addab2cc9d4d1db53230ddd05832630eea4fb0e",
+    "manual_full_document_visual_audit": false,
+    "note": "All sources re-prepared with current implementation. Render success is not model review or native Word pagination certification."
+  },
+  "real_codex_runtime": {
+    "version": "codex-cli 0.172.0-alpha.2",
+    "status": "BLOCKED_ENVIRONMENT_NOT_PASSED",
+    "synthetic_prompt_only": true,
+    "private_R26_supplied": false,
+    "sandbox": "read-only",
+    "ephemeral": true,
+    "supported_config_overrides_tested": [
+      "sqlite_home",
+      "log_dir"
+    ],
+    "exit_code": 1,
+    "duration_seconds": 8.113809,
+    "completed_model_inference": false,
+    "output_produced": false,
+    "runtime_home_readonly": true,
+    "runtime_home_writable_access": false,
+    "installation_id_present": false,
+    "error": "failed to initialize in-process app-server client: Read-only file system (os error 30)",
+    "exact_failing_syscall_observed": false,
+    "trace_unavailable_reason": "ptrace is restricted",
+    "diagnosis": "The managed Codex home is read-only. Documented sqlite_home and log_dir overrides remove SQLite initialization warnings but do not make in-process app-server startup succeed. No model output was produced. Upstream OpenAI issue 51293 explains that initialization still requires writable CODEX_HOME/installation_id, including ephemeral runs; the exact failing syscall here was not observed because ptrace is unavailable.",
+    "sources": [
+      "https://developers.openai.com/codex/config-reference/",
+      "https://github.com/openai/codex/issues/51293"
+    ],
+    "stderr_sha256": "39cd98e509bdf4f2e8b97415617b89a760b699a628db7a51bfba72062ecb4cfc"
+  },
+  "release": {
+    "user_authorized_merge_deploy_after_tests_pass": true,
+    "software_regressions": "PASS",
+    "live_cli_acceptance": "BLOCKED_NOT_PASSED",
+    "deployment_target_identified": false,
+    "merged": false,
+    "deployed": false,
+    "application_integration": "Agent instructions in CLAUDE.md plus shell/CLI workflow; no automatic frontend or paper_writing_cli hook.",
+    "original_research_binaries_published": false
+  }
+}

@@ -6,6 +6,7 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -16,6 +17,9 @@ SCRIPT = Path(__file__).resolve().parents[2] / ".claude/skills/codex-review/scri
 SPEC = importlib.util.spec_from_file_location("bundle_prepare_under_test", SCRIPT)
 module = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(module)
+CHECK_SPEC = importlib.util.spec_from_file_location("review_checks_under_test", SCRIPT.with_name("review_checks.py"))
+checks = importlib.util.module_from_spec(CHECK_SPEC)
+CHECK_SPEC.loader.exec_module(checks)
 
 
 def make_manifest(*documents):
@@ -253,6 +257,73 @@ class BundlePreparationTests(unittest.TestCase):
         self.assertEqual(len(cells), 2)
         self.assertFalse(any(b["text"] == "0.617" for b in cells))
 
+    def test_content_controls_preserve_table_rows_cells_and_paragraphs(self):
+        from lxml import etree
+        path = self.docx()
+
+        def content_controls(root):
+            table = root.find("w:body/w:tbl", module.NS)
+            row = table.findall("w:tr", module.NS)[1]
+            cell = row.findall("w:tc", module.NS)[1]
+            paragraph = cell.find("w:p", module.NS)
+            # Valid content controls can occur independently at all three levels.
+            for element in (row, cell, paragraph):
+                parent = element.getparent()
+                position = parent.index(element)
+                parent.remove(element)
+                control = etree.Element(module.W + "sdt")
+                content = etree.SubElement(control, module.W + "sdtContent")
+                content.append(element)
+                parent.insert(position, control)
+
+        rewrite_docx(path, content_controls)
+        before = module.sha256(path)
+        bundle = self.prepare(make_manifest(source("MS", path)))
+        cells = [b for b in bundle["documents"][0]["blocks"] if b["kind"] == "table_cell"]
+        self.assertEqual([(b["locator"], b["text"]) for b in cells], [
+            ("T001:R001:C001", "Condition"), ("T001:R001:C002", "H/C"),
+            ("T001:R002:C001", "Longan 500 C"), ("T001:R002:C002", "0.617")])
+        self.assertEqual(module.sha256(path), before)
+
+    def test_malformed_office_xml_records_failed_preparation_without_traceback(self):
+        path = self.root / "malformed.docx"
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.writestr("word/document.xml", "<broken")
+        self.assert_malformed_office_failure(path)
+
+    def test_malformed_pptx_slide_xml_records_failed_preparation_without_traceback(self):
+        from pptx import Presentation
+        path = self.root / "malformed.pptx"
+        presentation = Presentation()
+        presentation.slides.add_slide(presentation.slide_layouts[6])
+        presentation.save(path)
+        with zipfile.ZipFile(path) as archive:
+            records = {name: archive.read(name) for name in archive.namelist()}
+        records["ppt/slides/slide1.xml"] = b"<broken"
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+            for name, data in records.items():
+                archive.writestr(name, data)
+        self.assert_malformed_office_failure(path)
+
+    def assert_malformed_office_failure(self, path):
+        before = module.sha256(path)
+        manifest = self.root / "manifest.json"
+        manifest.write_text(json.dumps(make_manifest(source("MS", path))), encoding="utf-8")
+        report = self.root / "report"
+        result = subprocess.run([
+            sys.executable, str(SCRIPT.with_name("codex_review.py")),
+            "--manifest", str(manifest), "--round", "1", "--report-dir", str(report),
+            "--prepare-only"], capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("Invalid Office XML", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        status = json.loads((report / "round1-status.json").read_text())
+        self.assertEqual(status["status"], "failed")
+        self.assertFalse(status["codex_reviewed"])
+        self.assertIn("Invalid Office XML", status["error"])
+        self.assertFalse((report / "codex-review-round1.json").exists())
+        self.assertEqual(module.sha256(path), before)
+
     def test_offline_render_copy_disables_external_relationships(self):
         from lxml import etree
         path = self.docx()
@@ -297,6 +368,45 @@ class BundlePreparationTests(unittest.TestCase):
         blocks = bundle["documents"][0]["blocks"]
         self.assertEqual(blocks[2]["text"], "longan\n500 C")
         self.assertEqual(blocks[3]["locator"], "T001:R002:C002")
+
+    def pptx_table_pair(self, csv_value="0.617"):
+        """Two slide tables ensure the selected second table is unambiguous."""
+        from pptx import Presentation
+        from pptx.util import Inches
+        presentation = Presentation()
+        for value in ("0.111", "0.617"):
+            slide = presentation.slides.add_slide(presentation.slide_layouts[6])
+            table = slide.shapes.add_table(2, 2, Inches(1), Inches(1), Inches(4), Inches(1)).table
+            for row, values in enumerate((("Condition", "Ratio"), ("Sample A", value))):
+                for column, text in enumerate(values):
+                    table.cell(row, column).text = text
+        path = self.root / "tables.pptx"
+        presentation.save(path)
+        csv = self.root / "table.csv"
+        csv.write_text("Condition,Ratio\nSample A," + csv_value + "\n", encoding="utf-8")
+        bundle = self.prepare(make_manifest(source("SLIDES", path, "tables"), source("CSV", csv, "tables")))
+        rule = {"id": "slide-table", "type": "table_equality", "tables": [
+            {"document": "SLIDES", "table": 2}, {"document": "CSV", "table": 1}]}
+        return bundle, checks.run_checks(bundle, [rule])
+
+    def test_pptx_table_matches_csv_using_table_number_across_slides(self):
+        bundle, result = self.pptx_table_pair()
+        self.assertEqual(result["checks"][0]["status"], "PASS", result)
+        self.assertEqual(result["gaps"], [])
+        self.assertEqual(result["findings"], [])
+        cells = [b for b in bundle["documents"][0]["blocks"] if b["kind"] == "table_cell"]
+        self.assertEqual({b["table"] for b in cells}, {1, 2})
+        self.assertEqual(next(b["text"] for b in cells if b["locator"] == "SLIDE002:SHAPE001:R002:C002"), "0.617")
+
+    def test_pptx_csv_table_difference_cites_actual_slide_cell(self):
+        bundle, result = self.pptx_table_pair(csv_value="0.65")
+        self.assertEqual(result["checks"][0]["status"], "FAIL", result)
+        self.assertEqual(result["gaps"], [])
+        self.assertEqual(len(result["findings"]), 1)
+        evidence = result["findings"][0]["evidence"]
+        self.assertEqual(evidence, [
+            {"document_id": "SLIDES", "locator": "SLIDE002:SHAPE001:R002:C002", "asset_id": None, "quote": "0.617"},
+            {"document_id": "CSV", "locator": "T001:R002:C002", "asset_id": None, "quote": "0.65"}])
 
     def test_svg_external_content_is_not_executed(self):
         path = self.root / "plot.svg"

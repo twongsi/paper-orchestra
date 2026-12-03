@@ -310,14 +310,17 @@ def main(argv=None):
     args = parse_args(argv)
     report_dir = Path(args.report_dir).resolve()
     status_path = report_dir / f"round{args.round_number}-status.json"
+    final_path = report_dir / f"codex-review-round{args.round_number}.json"
+    final_md = final_path.with_suffix(".md")
+    # Reject before reading new inputs or entering the failure-status handler.
+    # A rejected repeat must not change the evidence of the completed review.
+    if final_path.exists() or final_md.exists():
+        print("ERROR: completed report already exists; choose a fresh report directory instead of overwriting evidence", file=sys.stderr)
+        return 2
     status = {"status": "preparing", "round": args.round_number, "codex_reviewed": False}
     try:
         manifest, manifest_dir = load_manifest(args)
         report_dir.mkdir(parents=True, exist_ok=True)
-        final_path = report_dir / f"codex-review-round{args.round_number}.json"
-        final_md = final_path.with_suffix(".md")
-        if final_path.exists() or final_md.exists():
-            raise ValueError("completed report already exists; choose a fresh report directory instead of overwriting evidence")
         work = Path(tempfile.mkdtemp(prefix=f"round{args.round_number}-", dir=report_dir))
         status["work_dir"] = str(work)
         write_json(status_path, status)

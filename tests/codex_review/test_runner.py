@@ -357,10 +357,25 @@ class RunnerTests(unittest.TestCase):
     def test_completed_review_cannot_be_silently_overwritten(self) -> None:
         self.figures()
         self.assert_ok(self.run_cli())
-        report = self.report / "codex-review-round1.json"
-        old_hash = digest(report)
-        self.assertNotEqual(self.run_cli(mode="nonzero").returncode, 0)
-        self.assertEqual(digest(report), old_hash)
+        evidence = {path: digest(path) for path in self.report.rglob("*") if path.is_file()}
+        old_calls = self.calls()
+        for extra in ((), ("--prepare-only",)):
+            with self.subTest(extra=extra):
+                self.assertEqual(self.run_cli(*extra, mode="nonzero").returncode, 2)
+                self.assertEqual(evidence, {path: digest(path) for path in self.report.rglob("*") if path.is_file()})
+                self.assertEqual(self.calls(), old_calls)
+                self.assertEqual(self.status()["status"], "complete")
+                self.assertTrue(self.status()["codex_reviewed"])
+
+    def test_completed_evidence_survives_repeat_with_invalid_manifest(self) -> None:
+        self.figures()
+        self.assert_ok(self.run_cli())
+        evidence = {path: digest(path) for path in self.report.rglob("*") if path.is_file()}
+        self.manifest.write_text("{invalid JSON", encoding="utf-8")
+        result = self.run_cli()
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("completed report already exists", result.stderr)
+        self.assertEqual(evidence, {path: digest(path) for path in self.report.rglob("*") if path.is_file()})
 
     def test_skipped_docx_render_prevents_pass(self) -> None:
         from docx import Document

@@ -71,7 +71,10 @@ def _xml(data: bytes):
                              huge_tree=False, remove_blank_text=False)
     if b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper():
         raise PreparationError("DTD/entity declarations are not allowed in Office XML")
-    return etree.fromstring(data, parser=parser)
+    try:
+        return etree.fromstring(data, parser=parser)
+    except etree.XMLSyntaxError as exc:
+        raise PreparationError(f"Invalid Office XML: {str(exc)[:180]}") from exc
 
 
 def _safe_zip(path: Path) -> zipfile.ZipFile:
@@ -121,6 +124,21 @@ def _text(node) -> str:
         elif child.tag in {W + "br", W + "cr"}:
             pieces.append("\n")
     return "".join(pieces).strip()
+
+
+def _word_children(node, local_name):
+    """Yield logical Word children, including content-control-wrapped content.
+
+    Content controls may wrap a row, cell, or a paragraph within a cell. Their
+    properties are not document content; inspect only the sdtContent branch.
+    """
+    for child in node:
+        if child.tag == W + local_name:
+            yield child
+        elif child.tag == W + "sdt":
+            content = child.find("w:sdtContent", NS)
+            if content is not None:
+                yield from _word_children(content, local_name)
 
 
 def _accept_tree(root, view: str) -> tuple[dict, list[str]]:
@@ -289,13 +307,13 @@ def _docx(path: Path, doc: dict, result: dict, directory: Path, output_dir: Path
                 if element.tag == W + "tbl":
                     table_number += 1
                     locator = f"{prefix}T{table_number:03d}"
-                    for row_num, row in enumerate(element.findall("w:tr", NS), 1):
-                        for col_num, cell in enumerate(row.findall("w:tc", NS), 1):
-                            cell_text = "\n".join(_text(p) for p in cell.findall("w:p", NS)).strip()
+                    for row_num, row in enumerate(_word_children(element, "tr"), 1):
+                        for col_num, cell in enumerate(_word_children(row, "tc"), 1):
+                            cell_text = "\n".join(_text(p) for p in _word_children(cell, "p")).strip()
                             blocks.append({"locator": f"{locator}:R{row_num:03d}:C{col_num:03d}",
                                 "text": cell_text, "kind": "table_cell", "table": table_number,
                                 "row": row_num, "column": col_num, "part": part})
-                            if cell.find("w:tbl", NS) is not None:
+                            if next(_word_children(cell, "tbl"), None) is not None:
                                 _gap(result, doc["id"], f"nested-table-{table_number}-{row_num}-{col_num}",
                                      "Nested table extraction is incomplete at " + locator)
                 else:
@@ -469,6 +487,7 @@ def _office_render(prepared: Path, doc: dict, result: dict, directory: Path,
 def _pptx(path: Path, doc: dict, result: dict, directory: Path, output_dir: Path) -> Path:
     try:
         from pptx import Presentation
+        from lxml.etree import XMLSyntaxError
     except ImportError as exc:
         raise PreparationError("PPTX extraction requires python-pptx") from exc
     with _safe_zip(path) as archive:
@@ -478,18 +497,25 @@ def _pptx(path: Path, doc: dict, result: dict, directory: Path, output_dir: Path
             for item in archive.infolist():
                 target.writestr(item, offline_parts.get(item.filename, archive.read(item.filename)))
     doc["external_relationships_disabled_for_render"] = external_count
-    presentation = Presentation(path)
+    try:
+        presentation = Presentation(path)
+    except XMLSyntaxError as exc:
+        # python-pptx parses slide and other package parts independently of
+        # _xml(), so normalize its XML failures into the same runner contract.
+        raise PreparationError(f"Invalid Office XML in PPTX: {str(exc)[:180]}") from exc
+    table_number = 0
     for slide_number, slide in enumerate(presentation.slides, 1):
         for shape_number, shape in enumerate(slide.shapes, 1):
             locator = f"SLIDE{slide_number:03d}:SHAPE{shape_number:03d}"
             if shape.has_text_frame:
                 doc["blocks"].append({"locator": locator, "text": shape.text, "kind": "slide_text", "slide": slide_number})
             if shape.has_table:
+                table_number += 1
                 for row_number, row in enumerate(shape.table.rows, 1):
                     for column_number, cell in enumerate(row.cells, 1):
                         doc["blocks"].append({"locator": f"{locator}:R{row_number:03d}:C{column_number:03d}",
                             "text": cell.text, "kind": "table_cell", "row": row_number, "column": column_number,
-                            "slide": slide_number})
+                            "slide": slide_number, "table": table_number})
             if getattr(shape, "shape_type", None) == 13:
                 try:
                     picture = shape.image

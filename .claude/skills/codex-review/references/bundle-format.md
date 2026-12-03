@@ -39,6 +39,8 @@ Default rasterization is 120 DPI, configurable from 72 to 300. Current limits ar
 
 `bundle.json` contains source names/hashes, view/version, extracted blocks, relative artifact paths, render provenance, image hashes, caption links, and gaps. `preflight.json` contains deterministic checks. `visual-reviews.json` contains the individual live model image reports. `model-review.json` is the synthesis output before enforced coverage/verdict safeguards. Final JSON records both model and effective verdicts plus all invocation evidence.
 
+DOCX content controls wrapping table rows, cells, or cell paragraphs retain their document order and cell evidence. Malformed DOCX/PPTX XML is a preparation failure with exit 2 and a failed status, not a successful extraction or a model verdict.
+
 ## Optional deterministic checks
 
 Declare only evidence relationships whose sample/condition identity you have verified. Select exactly one source block and one value. A missing or ambiguous selection yields `UNVERIFIED` and a coverage gap. Source precision and analytical basis remain part of the comparison.
@@ -79,6 +81,8 @@ Other check types:
 - `product`: `factors` observation list and `total` observation. Keep per-condition replication distinct from total samples.
 - `table_equality`: `tables: [{"document":"MS","table":1},{"document":"TABLES","table":1}]`. Compare normalized cell text and row/column coordinates, including headers.
 
+For PPTX, `table` is a one-based ordinal across the presentation in slide/shape order. Evidence still uses the exact slide/shape/cell locator, such as `SLIDE002:SHAPE001:R002:C002`. This permits comparisons against DOCX or CSV/TSV tables without dropping the slide location.
+
 These checks verify declared relationships. They do not automatically infer every scientific relationship or establish external literature truth. Findings retain both source locations. Model review supplies broader cross-file reasoning and graph interpretation.
 
 ## CLI behavior
@@ -86,3 +90,5 @@ These checks verify declared relationships. They do not automatically infer ever
 `--prepare-only` creates no independent-review verdict. `--no-render` explicitly leaves Office/PDF visual coverage incomplete. `--image-batch-size` accepts 1–16 (default 6), and every prepared asset must be accounted for; no sampling. `--timeout` is per invocation (default 900 seconds, or `CODEX_TIMEOUT`), including each image batch and synthesis. Total elapsed time can exceed a single invocation timeout.
 
 `CODEX_REVIEW_PYTHON` selects the Python interpreter used by the legacy shell wrapper. `--codex-bin` selects an installed CLI executable and is also used by clearly labeled transport-test stubs. Do not report stub runs as live model reviews. Reports contain source text and should be handled with the same access restrictions as their inputs.
+
+A repeated invocation in a directory containing that round's completed JSON or Markdown report exits 2 before loading new inputs. It preserves the completed status, reports, logs and prepared evidence, including when the new manifest is invalid or `--prepare-only` is requested.

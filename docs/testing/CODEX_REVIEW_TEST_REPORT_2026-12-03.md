@@ -1,5 +1,7 @@
 # Codex Review — รายงานการพัฒนาและผลทดสอบจริง
 
+> บันทึกนี้เป็นผลชุดแรกก่อนการทดสอบ integration เพิ่มเติม ผู้ใช้อนุญาต merge/deploy ภายหลังโดยมีเงื่อนไขว่าทดสอบผ่าน ดูผลล่าสุด การแก้ข้อบกพร่อง และสถานะ release ใน [รายงาน integration](CODEX_REVIEW_INTEGRATION_REPORT_2026-12-03.md) ตัวเลข 83 tests และข้อความไม่ merge/deploy ด้านล่างเป็นสถานะของ snapshot เดิม
+
 วันที่ 3 ธันวาคม 2026 (Asia/Bangkok)
 Repository: `twongsi/paper-orchestra`
 ฐานที่อ่านและใช้พัฒนาต่อ: [PR #1](https://github.com/twongsi/paper-orchestra/pull/1), head `3f95e60d045e7678c5a96b4faf516802b1f43152`
