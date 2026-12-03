@@ -33,19 +33,39 @@
   },
   "live_cli_validation_status": "BLOCKED_NOT_PASSED",
   "publication": {
-    "status": "BLOCKED_BY_AUTOMATIC_APPROVAL_REVIEW",
-    "action": "git push -u origin HEAD:codex/cross-file-review-r26",
+    "status": "PUBLISHED_AND_VERIFIED",
     "repository": "https://github.com/twongsi/paper-orchestra",
     "repository_visibility": "public",
-    "reason": "Publishing implementation, tests and R26-derived reports/fixtures was not explicitly authorized; potentially sensitive document-derived payload and destination trust require approval.",
-    "retried_or_bypassed": false,
-    "implementation_commit_local": "a2693b55381dd0439778a1794039aa5d062dd7e4",
+    "branch": "codex/cross-file-review-r26",
+    "branch_url": "https://github.com/twongsi/paper-orchestra/tree/codex/cross-file-review-r26",
+    "explicit_user_authorization": true,
+    "authorization_scope": "Implementation, tests, bounded reconstructed R26 fixtures, source hashes and test reports; no original DOCX/PDF/full figure binaries; no merge or deploy.",
+    "verified_at_bangkok": "2026-12-03T19:24:21.040839+07:00",
+    "method": "Authenticated GitHub connector Git database API",
+    "published_implementation_commit": "c0a9ea76cadf19f6a705b45d635c9e8fb2d807b6",
+    "verified_implementation_tree_sha": "c8b5b685840e7168314ecd54cce8554c7b2d626a",
+    "original_local_implementation_commit": "a2693b55381dd0439778a1794039aa5d062dd7e4",
+    "changed_text_files": 21,
+    "original_document_or_figure_binaries_published": false,
+    "git_cli_attempt": {
+      "result": "AUTHENTICATION_UNAVAILABLE",
+      "message": "could not read Username for 'https://github.com': No such device or address"
+    },
+    "prior_approval_rejection": {
+      "reason": "Publishing implementation, tests and R26-derived reports/fixtures was not explicitly authorized; potentially sensitive document-derived payload and destination trust require approval.",
+      "resolved_by": "Explicit user authorization to upload the previously described payload to GitHub.",
+      "bypassed": false
+    },
     "read_only_remote_verification": {
-      "new_branch_present": false,
+      "new_branch_present": true,
+      "remote_commit": "c0a9ea76cadf19f6a705b45d635c9e8fb2d807b6",
+      "whole_tree_matches_local_snapshot": true,
+      "tested_implementation_sha256_matches": true,
       "pr1_head_unchanged": "3f95e60d045e7678c5a96b4faf516802b1f43152",
       "main_unchanged": "d9bae997e793a015ed38bb1605be9eb58c00284f",
       "pr1_state": "open",
       "pr1_merged": false
-    }
+    },
+    "note": "Publication status documentation is updated after verification of the uploaded implementation commit. Live Codex model validation remains BLOCKED_NOT_PASSED."
   }
 }

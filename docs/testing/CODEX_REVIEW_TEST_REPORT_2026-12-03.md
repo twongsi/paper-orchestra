@@ -3,9 +3,9 @@
 วันที่ 3 ธันวาคม 2026 (Asia/Bangkok)
 Repository: `twongsi/paper-orchestra`
 ฐานที่อ่านและใช้พัฒนาต่อ: [PR #1](https://github.com/twongsi/paper-orchestra/pull/1), head `3f95e60d045e7678c5a96b4faf516802b1f43152`
-Branch ในเครื่องสำหรับตรวจทาน: `codex/cross-file-review-r26`
+Branch บน GitHub สำหรับตรวจทาน: [codex/cross-file-review-r26](https://github.com/twongsi/paper-orchestra/tree/codex/cross-file-review-r26)
 
-สถานะ GitHub: การ push ถูก automatic approval review ปฏิเสธ; ตรวจแบบ read-only แล้วว่า branch ใหม่นี้ยังไม่ปรากฏบน remote ส่วน PR #1 และ main ยังอยู่ที่ commit เดิม
+สถานะ GitHub: **อัปโหลดสำเร็จหลังผู้ใช้อนุญาตอย่างชัดเจน** และดึงกลับมาเทียบแล้วว่า implementation snapshot ตรงกับชุดในเครื่องทุกไฟล์ ส่วน PR #1 และ main ยังอยู่ที่ commit เดิม ไม่มีการ merge หรือ deploy
 
 ## ผลหลัก
 
@@ -143,10 +143,18 @@ bash .claude/skills/codex-review/scripts/codex_review.sh \
 
 ## 8. สถานะการบันทึกโค้ดและการเผยแพร่
 
-Implementation บันทึกเป็น local commit `a2693b55381dd0439778a1794039aa5d062dd7e4` แล้ว พร้อมรายงานและ tests การ push branch ใหม่ถูก **automatic approval review ปฏิเสธ** โดยให้เหตุผลว่าการเผยแพร่ implementation, tests และ R26-derived reports/fixtures ไปยัง GitHub ยังไม่มีการอนุญาตอย่างชัดเจน และอาจมีเนื้อหาที่อ้างอิงเอกสารอ่อนไหว
+**อัปโหลดสำเร็จแล้ว** หลังผู้ใช้อนุญาตให้เผยแพร่ชุดที่อธิบายไว้ไปยัง GitHub โดยยังคงเงื่อนไขไม่ merge และไม่ deploy
 
-ไม่ลองส่งผ่าน connector, branch อื่น หรือวิธีทางอ้อม การตรวจ remote แบบ read-only ยืนยันว่า branch ใหม่ยังไม่มี; PR #1 ยัง open/unmerged ที่ `3f95e60d045e7678c5a96b4faf516802b1f43152`; main ยังอยู่ที่ `d9bae997e793a015ed38bb1605be9eb58c00284f`
+- Repository: [twongsi/paper-orchestra](https://github.com/twongsi/paper-orchestra)
+- Branch: [codex/cross-file-review-r26](https://github.com/twongsi/paper-orchestra/tree/codex/cross-file-review-r26)
+- Implementation commit บน GitHub: [c0a9ea76cadf19f6a705b45d635c9e8fb2d807b6](https://github.com/twongsi/paper-orchestra/commit/c0a9ea76cadf19f6a705b45d635c9e8fb2d807b6)
+- Git tree ของ implementation snapshot: `c8b5b685840e7168314ecd54cce8554c7b2d626a` ตรงกับ local snapshot ทุกไฟล์
+- จำนวนไฟล์ที่เพิ่ม/แก้จาก PR #1: **21 text files**
 
-ขั้นตอนที่รออนุญาตคือเผยแพร่ **โค้ด, tests, bounded reconstructed R26 fixtures, source hashes และรายงานผลทดสอบ** ไปยัง branch `codex/cross-file-review-r26` ของ repository สาธารณะ `twongsi/paper-orchestra` โดยไม่รวมต้นฉบับ DOCX/PDF หรือภาพกราฟเต็ม และยังไม่ merge/deploy
+เผยแพร่โค้ด, tests, bounded reconstructed R26 fixtures, source hashes และรายงานผลทดสอบตามขอบเขตที่ผู้ใช้อนุญาต ไม่มีต้นฉบับ DOCX/PDF หรือภาพกราฟเต็มเพิ่มเข้า repository
 
-**สถานะส่งมอบ:** โค้ดและ regression tests บันทึกครบใน local branch; local implementation tests ผ่าน; การ push รออนุญาต; live independent Codex review ยังต้องทำเพิ่มเติม ไม่มีการ merge หรือ deploy
+การปฏิเสธโดย automatic approval review ในครั้งก่อนถูกแก้ด้วยการรับอนุญาตจากผู้ใช้โดยตรง ครั้งนี้ Git command ติดข้อจำกัด credentials ในเครื่อง จึงใช้การเชื่อมต่อ GitHub ที่ได้รับอนุญาตสร้าง tree/commit/branch แล้วใช้ `git fetch` และ `git diff --exit-code` ตรวจเทียบกับชุดในเครื่อง ผลตรงกันทั้งหมด SHA-256 ของ implementation ยังคงตรงกับหลักฐาน 83 tests ที่ผ่าน
+
+PR #1 ยัง open/unmerged ที่ `3f95e60d045e7678c5a96b4faf516802b1f43152`; main ยังอยู่ที่ `d9bae997e793a015ed38bb1605be9eb58c00284f` รายงานส่วนนี้อัปเดตหลังยืนยัน implementation upload เพื่อแทนสถานะรออนุญาตเดิม
+
+**สถานะส่งมอบ:** โค้ดและ regression tests อยู่บน GitHub branch แล้ว; local implementation tests ผ่าน 83/83; live independent Codex review ยังต้องทำเพิ่มเติมตามข้อ 6–7 ไม่มีการ merge หรือ deploy
