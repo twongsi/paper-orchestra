@@ -2,6 +2,18 @@
 
 ## Current release status
 
+Update, 5 December 2026: the user again authorizes merge and deployment only
+after all tests and live integration pass. The Energy Technology profile is
+stacked in PR #2. See [runtime readiness](CODEX_RUNTIME_READINESS_2026-12-05.md)
+for the current environment diagnosis, runtime inspection command and the next
+execution-host steps. Runtime diagnostics improve failure reporting; they do
+not make this managed runtime writable or complete live acceptance.
+
+The user has now selected Windows through WSL as the target. Follow the
+[WSL2 setup guide in Thai](WSL_REVIEW_SETUP_TH.md); the machine is not yet
+connected or verified. Historical target-unknown statements below describe
+the 3 December investigation, not a new request for deployment permission.
+
 As of 3 December 2026 (Asia/Bangkok), the user authorizes merge and deployment **after testing and integration pass**. That authorization supersedes the earlier instruction to keep the work unmerged. It does not turn a blocked test into a pass. Live Codex acceptance and identification of the intended deployment runtime remain prerequisites; this document records instructions, not a completed release.
 
 The managed environment reports `codex-cli 0.172.0-alpha.2` and authenticated ChatGPT login, but real execution fails before model output:

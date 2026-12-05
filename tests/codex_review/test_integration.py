@@ -35,6 +35,12 @@ def digest(path: Path) -> str:
 @unittest.skipUnless(shutil.which("soffice"), "real Office rendering requires LibreOffice")
 class MultiFormatIntegrationTests(unittest.TestCase):
     def test_real_preparation_and_cross_file_checks_through_two_rounds(self) -> None:
+        self._exercise(journal=False)
+
+    def test_energy_profile_with_all_formats_visuals_and_two_rounds(self) -> None:
+        self._exercise(journal=True)
+
+    def _exercise(self, journal: bool) -> None:
         with tempfile.TemporaryDirectory(prefix="review integration ") as temporary:
             root = Path(temporary)
             inputs = root / "inputs"
@@ -104,6 +110,8 @@ class MultiFormatIntegrationTests(unittest.TestCase):
             env = dict(os.environ, FAKE_CODEX_LOG=str(calls_path), FAKE_CODEX_MODE="ok")
             command = ["bash", str(SCRIPTS / "codex_review.sh"), "--manifest", str(manifest),
                        "--report-dir", str(report), "--codex-bin", str(fake), "--image-batch-size", "3"]
+            if journal:
+                command += ["--journal-profile", "energy-technology"]
 
             for round_number in (1, 2):
                 with self.subTest(round=round_number):
@@ -115,7 +123,13 @@ class MultiFormatIntegrationTests(unittest.TestCase):
                     bundle = json.loads((Path(status["work_dir"]) / "bundle.json").read_text())
                     final = json.loads((report / f"codex-review-round{round_number}.json").read_text())
                     self.assertEqual(status["status"], "complete")
-                    self.assertEqual(final["verdict"], "PASS")
+                    self.assertEqual(final["verdict"], "INCOMPLETE" if journal else "PASS")
+                    if journal:
+                        self.assertEqual(len(final["journal_assessment"]), 17)
+                        self.assertFalse(final["journal_audit"]["submission_ready"])
+                        self.assertEqual(final["journal_profile"]["id"], "energy-technology")
+                        self.assertTrue((report / f"journal-author-report-round{round_number}.md").is_file())
+                        self.assertTrue((report / f"journal-editor-note-round{round_number}.md").is_file())
                     self.assertEqual(len(bundle["documents"]), 20)
                     self.assertEqual(len(bundle["assets"]), 17)
                     self.assertEqual(bundle["gaps"], [])

@@ -44,6 +44,9 @@ def main() -> int:
                                   "asset_ids": [a["id"] for a in assets],
                                   "stdin_prompt": prompt}, ensure_ascii=False) + "\n")
     mode = os.environ.get("FAKE_CODEX_MODE", "ok")
+    if mode == "runtime-readonly":
+        print("Error: failed to initialize in-process app-server client: Read-only file system (os error 30)", file=sys.stderr)
+        return 1
     if mode == "nonzero":
         print("FAKE transport failure, deliberately injected", file=sys.stderr)
         return 17

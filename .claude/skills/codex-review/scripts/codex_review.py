@@ -17,6 +17,7 @@ import time
 from bundle_prepare import prepare_bundle
 from review_checks import run_checks
 import journal_profile
+from runtime_check import diagnose_startup_failure
 
 
 class ReviewError(Exception):
@@ -196,7 +197,12 @@ def run_codex(executable, work, prompt, schema_name, output_name, images, timeou
             for sig, handler in handlers.items():
                 signal.signal(sig, handler)
     if process.returncode:
-        raise ReviewError(f"Codex exited {process.returncode}; see {log_path.name}")
+        diagnostic = diagnose_startup_failure(log_path)
+        detail = "; runtime initialization is blocked by read-only storage; run runtime_check.py on the intended execution machine" if diagnostic else ""
+        error = ReviewError(f"Codex exited {process.returncode}; see {log_path.name}" + detail)
+        if diagnostic:
+            error.runtime_diagnostics = diagnostic
+        raise error
     if not output.is_file() or not output.stat().st_size:
         raise ReviewError(f"Codex returned no report; see {log_path.name}")
     try:
@@ -466,6 +472,8 @@ def main(argv=None):
         return 0
     except (ValueError, OSError, KeyError, TypeError, json.JSONDecodeError, ReviewError) as exc:
         status.update(status="failed", error=str(exc), codex_reviewed=False)
+        if getattr(exc, "runtime_diagnostics", None):
+            status["runtime_diagnostics"] = exc.runtime_diagnostics
         if report_dir.is_dir():
             write_json(status_path, status)
         print("ERROR: " + str(exc), file=sys.stderr)
