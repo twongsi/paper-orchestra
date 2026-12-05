@@ -1,0 +1,45 @@
+{
+  "id": "energy-technology",
+  "version": "2026-12-05.screenshots-v1",
+  "journal": "Energy Technology",
+  "provenance": "Journal identified by the user; questions transcribed from three user-supplied screenshots. Not a claim about all Wiley journals or later form versions.",
+  "sources": [
+    {"id": "S1", "filename": "image(20261205-071231).png", "sha256": "01567a5210f18df7cb5b24aa53c36e5039cae2ac8948ebd61430f407273ca208"},
+    {"id": "S2", "filename": "image(20261205-071258).png", "sha256": "baa6eb1d156dbc4d7c7d8018c877a4a2cc3a551137b77fd95305936b4fb84448"},
+    {"id": "S3", "filename": "image(20261205-071325).png", "sha256": "897a57112db5766dfe5a9b177ea0b42fab124cce53f437741765d604a7d6d114"}
+  ],
+  "scales": {
+    "rank": ["Outstanding (Top 5%)", "High (Top 20%)", "Considerable (Top 50%)", "Moderate (Bottom 50%)", "Low (Bottom 20%)"],
+    "quality": ["Yes", "No", "Somewhat", "Not applicable"],
+    "yes_no": ["No", "Yes"],
+    "revision": ["Yes", "Mostly", "Partially", "No", "Not applicable"],
+    "improvements": ["Overall clarity", "English language quality", "Writing style", "Tables, figures, videos, etc.", "Supporting information"]
+  },
+  "questions": [
+    {"id": "ET01", "source": "S1", "required": true, "kind": "single", "scale": "rank", "topic": "importance", "label": "Please rate the importance compared to published work in this subject area", "focus": "Assess the consequence for the field or application against supplied published comparators. Importance is distinct from novelty; do not infer a field percentile statistically from a small comparison set."},
+    {"id": "ET02", "source": "S1", "required": true, "kind": "single", "scale": "rank", "topic": "novelty", "label": "Please rate the novelty compared to published work in this subject area", "focus": "Identify the precise new mechanism, method, evidence or generalizable insight relative to published comparators. A new feedstock, combination or location alone is not proof of substantial novelty."},
+    {"id": "ET03", "source": "S1", "required": true, "kind": "single", "scale": "yes_no", "topic": "ethics", "label": "Do you have any ethical concerns about this manuscript?", "focus": "Describe evidence-backed concerns confidentially for the editor, without declaring misconduct proven. No means no concern identified in reviewed evidence, not an ethics clearance."},
+    {"id": "ET04", "source": "S1", "required": false, "kind": "single", "scale": "quality", "topic": "title", "label": "Please provide high-level feedback about each section of the manuscript. Is the title appropriate, clear, and adequately reflective of the article's content?", "focus": "Compare title with actual design, materials, outcomes and limits. Remove unsupported mechanism, scale-up or performance claims."},
+    {"id": "ET05", "source": "S1", "required": false, "kind": "single", "scale": "quality", "topic": "abstract", "label": "Is the abstract sufficiently clear, informative, and accurate?", "focus": "Verify objective, design, key quantitative results, units, uncertainty and conclusion against the current source tables and text."},
+    {"id": "ET06", "source": "S1", "required": false, "kind": "single", "scale": "quality", "topic": "methods", "label": "Are the materials and methods clearly and comprehensively described?", "focus": "For biomass/pyrolysis inspect feedstock origin and basis, reactor, heating rate, residence time, temperature measurement, purge conditions, calibration, characterization standards and equations. Apply only relevant checks."},
+    {"id": "ET07", "source": "S1", "required": false, "kind": "single", "scale": "quality", "topic": "reproducibility", "label": "Are the data reproducible and contain appropriate controls?", "focus": "Separate independent process replicates from analytical repeats; inspect controls, raw-data availability, sample lineage, protocol detail, calibration and uncertainty. Recomputable arithmetic alone does not establish experimental reproducibility."},
+    {"id": "ET08", "source": "S2", "required": false, "kind": "single", "scale": "quality", "topic": "statistics", "label": "Are the statistical analyses appropriate, correctly applied, and clearly described?", "focus": "Check experimental unit, n, SD versus SE, factorial effects/interactions, assumptions, multiplicity, effect sizes and uncertainty; for ML check leakage, grouped splits and independent validation. Do not require irrelevant analyses."},
+    {"id": "ET09", "source": "S2", "required": false, "kind": "single", "scale": "quality", "topic": "results", "label": "Are the results clearly, adequately, and logically presented, with appropriate interpretation and justification based on the data?", "focus": "Reconcile tables, plotted values and prose on matching samples, units and bases; separate measured from inferred mechanisms and association from causation."},
+    {"id": "ET10", "source": "S2", "required": false, "kind": "single", "scale": "quality", "topic": "conclusions", "label": "Are the conclusions appropriately drawn from the results?", "focus": "Trace each principal claim to results and uncertainty. Laboratory findings cannot alone establish industrial readiness, long-term stability, safety or economics."},
+    {"id": "ET11", "source": "S2", "required": false, "kind": "single", "scale": "quality", "topic": "references", "label": "Are the references up-to-date, relevant, and comprehensive, including major recent works?", "focus": "Compare with a supplied dated, traceable literature search and primary-source excerpts. Check relevance, coverage and claim support; a count of recent references is insufficient. Do not demand self-citations."},
+    {"id": "ET12", "source": "S2", "required": false, "kind": "multiple", "scale": "improvements", "topic": "presentation", "label": "Do any of these aspects of the manuscript require improvement?", "focus": "Select only supported areas; inspect rendered tables, axes, labels, captions, error bars, resolution and SI cross-references. An assessed empty list means no listed area identified, not missing review."},
+    {"id": "ET13", "source": "S2", "required": true, "kind": "reviewer", "scale": "yes_no", "topic": "conflicts_of_interest", "label": "Do you have any conflicts of interest to declare?", "focus": "Personal declaration by the human reviewer; never infer No."},
+    {"id": "ET14", "source": "S2,S3", "required": true, "kind": "reviewer", "scale": "yes_no", "topic": "genai_use", "label": "Did you use GenAI tools to complete your review report?", "focus": "Human reviewer must declare actual use. This review runner uses GenAI when live Codex executes; do not default to No or equate form design with use on a specific manuscript."},
+    {"id": "ET15", "source": "S2,S3", "required": true, "kind": "reviewer", "scale": "yes_no", "topic": "assistance", "label": "Did anyone assist you with this review?", "focus": "Personal declaration by the human reviewer. Do not equate an AI tool automatically with a human co-reviewer; verify the journal's instructions."},
+    {"id": "ET16", "source": "S3", "required": true, "kind": "single", "scale": "revision", "topic": "revision_adequacy", "label": "Where applicable, have the requested revisions been adequately addressed?", "focus": "Trace original request to response, actual changed manuscript/SI/figure and evidence. Yes requires all requests adequately addressed, not merely a polite response. N/A requires an explicitly initial submission."},
+    {"id": "ET17", "source": "S3", "required": false, "kind": "text", "scale": null, "topic": "alternative_journal", "label": "If you believe the manuscript is not a good fit for this journal, in which journal(s) would you expect to read it?", "focus": "Conditional field. Explain scope mismatch and cite supplied verified journal-scope evidence for named alternatives. Leave empty if no alternative is proposed; never fabricate journal suitability."}
+  ],
+  "additional_fields": {
+    "recommendation": {"required": true, "options": null, "status": "dropdown_not_expanded_in_source"},
+    "your_report": {"required": true, "upload_report_available": true},
+    "confidential_editorial_note": {"required": false, "status": "collapsed_in_source"},
+    "web_of_science_recognition": {"required": true, "options": ["Yes, I want to receive recognition", "No, I don't want to receive recognition"], "owner": "human_reviewer"}
+  },
+  "visibility_note": "The supplied form states that the report and recommendation become visible to other involved reviewers after a decision.",
+  "limitations": ["Recommendation choices are not visible and must not be invented.", "Tooltip text and conditional Yes follow-up fields were not supplied.", "The 17 question IDs are internal mapping IDs, not Wiley field identifiers.", "No official numerical weights, summed score or automatic acceptance threshold were supplied."]
+}

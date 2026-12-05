@@ -1,5 +1,10 @@
 # Bundle manifest and evidence contract
 
+For the optional Energy Technology 17-question assessment, see
+[energy-technology.md](energy-technology.md). Add `--journal-profile energy-technology`
+and explicit `journal_context` when available; internal verdicts remain distinct
+from journal recommendations and personal reviewer declarations.
+
 ## Minimal submission manifest
 
 Paths resolve relative to the manifest, not the shell working directory. Absolute paths are also accepted. IDs must be unique simple letters, digits, underscores or hyphens. Different directories may contain the same basename safely.

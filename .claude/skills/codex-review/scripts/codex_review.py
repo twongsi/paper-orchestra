@@ -16,6 +16,7 @@ import time
 
 from bundle_prepare import prepare_bundle
 from review_checks import run_checks
+import journal_profile
 
 
 class ReviewError(Exception):
@@ -276,6 +277,15 @@ def markdown(result):
     lines += ["", "## Execution evidence", "", f"Bundle: {result['bundle_id']}", f"Completed UTC: {result['execution']['completed_at']}",
               f"Codex invocations: {len(result['execution']['invocations'])}",
               "Source hashes, attached-image inventory, structured findings and logs are retained alongside this report.", ""]
+    if "journal_assessment" in result:
+        lines += ["", "## Journal criteria (internal working record)", "",
+                  "Includes confidential editorial material; use the separate author export for author-facing discussion.", "",
+                  "| Question | Status | Draft answer | Rationale |", "|---|---|---|---|"]
+        for record in result["journal_assessment"]:
+            lines.append(f"| {record['id']} | {record['status']} | {clean('; '.join(record['answers']) or '—')} | {clean(record['rationale'])} |")
+        lines += ["", "Journal audit: " + result["journal_audit"]["status"],
+                  "Recommendation options are unverified. Personal declarations and the editorial recommendation require human completion.",
+                  "No journal form was submitted. PASS is an internal audit result, not acceptance.", ""]
     return "\n".join(lines)
 
 
@@ -292,6 +302,8 @@ def parse_args(argv=None):
     parser.add_argument("--image-batch-size", type=int, default=6)
     parser.add_argument("--timeout", type=float, default=float(os.environ.get("CODEX_TIMEOUT", "900")))
     parser.add_argument("--codex-bin", default="codex")
+    parser.add_argument("--journal-profile", choices=["energy-technology"],
+                        help="Add the source-derived 17-question journal assessment")
     args = parser.parse_args(argv)
     args.round_number = args.round_number if args.round_number is not None else args.legacy_round
     args.report_dir = args.report_dir or args.legacy_report_dir or str(Path(tempfile.gettempdir()) / "codex-review")
@@ -320,6 +332,9 @@ def main(argv=None):
     status = {"status": "preparing", "round": args.round_number, "codex_reviewed": False}
     try:
         manifest, manifest_dir = load_manifest(args)
+        profile = journal_profile.load_profile(args.journal_profile)
+        if "journal_context" in manifest and not profile:
+            raise ValueError("journal_context requires --journal-profile")
         report_dir.mkdir(parents=True, exist_ok=True)
         work = Path(tempfile.mkdtemp(prefix=f"round{args.round_number}-", dir=report_dir))
         status["work_dir"] = str(work)
@@ -328,13 +343,25 @@ def main(argv=None):
         preflight = run_checks(bundle, manifest.get("checks", []))
         bundle["gaps"].extend(preflight["gaps"])
         previous = read_previous(report_dir, bundle, args.round_number)
+        profile_identity = journal_profile.prepare_profile(profile, manifest, bundle, previous)
+        if profile:
+            bundle["journal_profile"] = profile_identity
+            write_json(work / "journal-profile.json", profile)
+            write_json(work / "journal-assessment-template.json", [{
+                "id": q["id"], "status": "reviewer_required" if q["kind"] == "reviewer" else "cannot_assess",
+                "answers": [], "rationale": "Human reviewer confirmation required." if q["kind"] == "reviewer" else "Not assessed; supply and inspect the required evidence.",
+                "evidence": [], "comparison_evidence": [], "finding_ids": []
+            } for q in profile["questions"]])
         if previous:
             write_json(work / "previous-review.json", previous)
         write_json(work / "bundle.json", bundle)
         write_json(work / "preflight.json", preflight)
-        write_json(work / "review-schema.json", FINAL_SCHEMA)
+        final_schema = journal_profile.extend_schema(FINAL_SCHEMA, EVIDENCE) if profile else FINAL_SCHEMA
+        write_json(work / "review-schema.json", final_schema)
         write_json(work / "visual-schema.json", VISUAL_SCHEMA)
         prompt = final_prompt(bundle, args.round_number, previous)
+        if profile:
+            prompt += journal_profile.prompt()
         (work / "review-prompt.md").write_text(prompt, encoding="utf-8")
         status.update(bundle_id=bundle["bundle_id"], documents=len(bundle["documents"]), assets=len(bundle["assets"]), coverage_gaps=len(bundle["gaps"]))
         if args.prepare_only:
@@ -368,7 +395,7 @@ def main(argv=None):
         write_json(work / "visual-reviews.json", visuals)
         result, invocation = run_codex(executable, work, prompt, "review-schema.json", "model-review.json", [], args.timeout, report_dir / f"codex-round{args.round_number}-synthesis.log")
         invocations.append(invocation)
-        validate_schema(result, FINAL_SCHEMA)
+        validate_schema(result, final_schema)
         exact_coverage(result["documents"], "document_id", [d["id"] for d in bundle["documents"]])
         exact_coverage(result["assets"], "asset_id", [a["id"] for a in assets])
         validate_findings(result["findings"], bundle)
@@ -406,14 +433,31 @@ def main(argv=None):
             if observed[asset["asset_id"]]["status"] != "reviewed":
                 result["assets"][index] = observed[asset["asset_id"]]
         model_verdict = result["verdict"]
+        journal_status = None
+        if profile:
+            try:
+                audit = journal_profile.validate_assessment(result["journal_assessment"], profile, profile_identity,
+                                                           bundle, result["findings"], validate_findings)
+            except ValueError as exc:
+                raise ReviewError(str(exc)) from exc
+            journal_status = audit["status"]
+            result.update(journal_profile=profile_identity, journal_audit=audit)
         if bundle["gaps"] or any(d["status"] != "reviewed" for d in result["documents"]) or any(a["status"] != "reviewed" for a in result["assets"]) or any(f["status"] == "cannot_verify" for f in prior_records):
             result["verdict"] = "INCOMPLETE"
         elif any(f["severity"] in ("high", "medium") for f in result["findings"]) or any(f["status"] == "open" for f in prior_records):
+            result["verdict"] = "REVISE"
+        if journal_status == "INCOMPLETE":
+            result["verdict"] = "INCOMPLETE"
+        elif journal_status == "REVISE" and result["verdict"] != "INCOMPLETE":
             result["verdict"] = "REVISE"
         result.update(round=args.round_number, bundle_id=bundle["bundle_id"], model_verdict=model_verdict, coverage_gaps=bundle["gaps"],
                       source_inventory=[{k: d.get(k) for k in ("id", "role", "source_name", "source_sha256", "version", "view")} for d in bundle["documents"]],
                       deterministic_checks=preflight["checks"],
                       execution={"status": "complete", "completed_at": datetime.now(timezone.utc).isoformat(), "invocations": invocations, "work_dir": str(work)})
+        if profile:
+            author_text, editor_text = journal_profile.report_sections(result, profile)
+            (report_dir / f"journal-author-report-round{args.round_number}.md").write_text(author_text, encoding="utf-8")
+            (report_dir / f"journal-editor-note-round{args.round_number}.md").write_text(editor_text, encoding="utf-8")
         final_md.write_text(markdown(result), encoding="utf-8")
         write_json(final_path, result)
         status.update(status="complete", codex_reviewed=True, verdict=result["verdict"], report=str(final_md))

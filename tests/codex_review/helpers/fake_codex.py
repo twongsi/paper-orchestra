@@ -118,6 +118,12 @@ def main() -> int:
         result.update({"verdict": "PASS", "summary": "FAKE model output used only to test the runner.",
                        "documents": docs, "strengths": ["FAKE test fixture."],
                        "previous_findings": previous})
+        if "journal_assessment" in schema.get("properties", {}):
+            result["journal_assessment"] = json.loads((work / "journal-assessment-template.json").read_text())
+            if mode == "journal-personal-no":
+                result["journal_assessment"][12].update(status="assessed", answers=["No"])
+            if mode == "journal-missing-question":
+                result["journal_assessment"].pop()
     output.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
     return 0
 
